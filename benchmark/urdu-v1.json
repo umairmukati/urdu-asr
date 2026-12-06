@@ -1,0 +1,112 @@
+{
+  "name": "urdu-v1",
+  "protocol": "docs/BENCHMARK.md",
+  "sets": {
+    "fleurs": {
+      "tier": "core",
+      "style": "read, encyclopaedic sentences",
+      "license": "CC-BY-4.0",
+      "source": "google/fleurs ur_pk test",
+      "caveat": "299 utterances: differences under ~1.5 WER points are noise. No speaker ids.",
+      "utterances": 299,
+      "hours": 0.81,
+      "speakers": null,
+      "left_out": {},
+      "sha256": "8cc299e898514e1c06087c8708ac45001241492a7f4ceeaccf8657b6c7999eea"
+    },
+    "cv23": {
+      "tier": "core",
+      "style": "read, volunteers, phone and laptop microphones",
+      "license": "CC0-1.0",
+      "source": "Common Voice 23.0 Urdu, official test split",
+      "caveat": "Test sets differ between Common Voice releases; compare only with CV 23 numbers.",
+      "utterances": 5087,
+      "hours": 6.47,
+      "speakers": 265,
+      "left_out": {
+        "reference contains another script": 1
+      },
+      "sha256": "c3ec8204b7b5fa19e10b49e83ceb1b1f78758caaab0db52b4e85b39453e1e8de"
+    },
+    "kathbath": {
+      "tier": "core",
+      "style": "read, Indian speakers unseen in training",
+      "license": "CC0-1.0",
+      "source": "AI4Bharat Kathbath Urdu, test (unknown speakers)",
+      "caveat": "References often join words that are normally written apart; read CER no-space next to WER.",
+      "utterances": 1959,
+      "hours": 3.14,
+      "speakers": 20,
+      "left_out": {},
+      "sha256": "2936e3882bbf16144d6d1699de5d8939922a065356b0844beddffc09b6b0ba20"
+    },
+    "indicvoices": {
+      "tier": "core",
+      "style": "spontaneous and conversational, Indian speakers",
+      "license": "CC-BY-4.0",
+      "source": "AI4Bharat IndicVoices Urdu validation, 60 speakers removed from training",
+      "caveat": "IndicVoices publishes no test set and its validation speakers recur in training; these speakers are held out here, so the set is specific to this benchmark.",
+      "utterances": 1145,
+      "hours": 1.7,
+      "speakers": 60,
+      "left_out": {},
+      "sha256": "3568527c805c323bba3370313f13ca1b74ae35af35a418cdfb61f610bdb9f20f"
+    },
+    "csalt": {
+      "tier": "core",
+      "style": "conversational, Pakistani speakers (internet calls)",
+      "license": "unknown - evaluation only",
+      "source": "urdu-asr/csalt-voice (WER We Stand, COLING 2025)",
+      "caveat": "464 utterances, 10 speakers. The only set no evaluated model has matching training data for.",
+      "utterances": 464,
+      "hours": 1.29,
+      "speakers": 1,
+      "left_out": {
+        "outside 0.4-30 s": 7
+      },
+      "sha256": "927fb28afa7c2400580423a8144b281f42066d9c3bdff42a680e31e277820b51"
+    },
+    "urduspeech_std": {
+      "tier": "core",
+      "style": "Pakistani broadcast and YouTube speech, plain Urdu",
+      "license": "CC-BY-4.0",
+      "source": "UrduSpeech benchmark via meetkai/urdu-asr-eval",
+      "caveat": "Shares programmes with the UrduSpeech training corpus, so it is in-domain for models trained on that corpus. References are hand-corrected Gemini output.",
+      "utterances": 1979,
+      "hours": 3.01,
+      "speakers": 42,
+      "left_out": {
+        "outside 0.4-30 s": 20,
+        "reference contains another script": 1
+      },
+      "sha256": "f8a0de36f71287161a23dde653ce2705bf9fb76daa4d476af620d19047655e88"
+    },
+    "urduspeech_cs": {
+      "tier": "core",
+      "style": "Pakistani speech, Urdu-English code-switched (English in Latin script)",
+      "license": "CC-BY-4.0",
+      "source": "UrduSpeech benchmark via meetkai/urdu-asr-eval",
+      "caveat": "As urduspeech_std. A model that writes English words in Urdu script is scored wrong on them.",
+      "utterances": 1698,
+      "hours": 4.35,
+      "speakers": 41,
+      "left_out": {
+        "outside 0.4-30 s": 152,
+        "reference contains another script": 3
+      },
+      "sha256": "2b85422816caaf96700d0bf2c10504321a33b8e38174ae307884886583a0c023"
+    },
+    "svq": {
+      "tier": "secondary",
+      "style": "short read questions in real background noise",
+      "license": "CC-BY-4.0",
+      "source": "google/svq ur_pk via meetkai/urdu-asr-eval",
+      "caveat": "Noisy references (9 % misspell ہے, questions repeat across speakers); a robustness probe, not a ranking set.",
+      "utterances": 2000,
+      "hours": 2.69,
+      "speakers": 16,
+      "left_out": {},
+      "sha256": "182064bd408ec8c622386300443e1f356bd2dcd276df91035f82a44e035c7267"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+[project]
+name = "urdu-asr"
+version = "0.1.0"
+description = "Open Urdu speech-to-text models for local dictation (Handy / transcribe.cpp / whisper.cpp)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+markers = ["slow: end-to-end CPU smoke test (deselect with -m 'not slow')"]
+pythonpath = ["."]

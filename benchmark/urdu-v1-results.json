@@ -1,0 +1,3018 @@
+{
+  "BuzzASR__urdu": {
+    "model": "BuzzASR/urdu",
+    "decoding": "greedy + temperature fallback",
+    "mean_core": {
+      "wer": 24.72,
+      "wer_lenient": 23.23,
+      "cer": 13.52,
+      "cer_nospace": 14.78,
+      "runaway": 0.07,
+      "ins": 1.94
+    },
+    "mean_rights_clear_wer": 21.39,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 18.0,
+        "wer_ci": [
+          16.93,
+          19.08
+        ],
+        "cer": 9.67,
+        "cer_nospace": 10.21,
+        "wer_lenient": 16.59,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 18.0,
+        "ins": 1.17,
+        "del": 6.17,
+        "sub": 10.66,
+        "runaway": 0.0
+      },
+      "cv23": {
+        "n": 5087,
+        "wer": 21.77,
+        "wer_ci": [
+          21.17,
+          22.37
+        ],
+        "cer": 7.47,
+        "cer_nospace": 7.83,
+        "wer_lenient": 19.83,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 21.71,
+        "ins": 2.28,
+        "del": 2.16,
+        "sub": 17.34,
+        "runaway": 0.06
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 18.89,
+        "wer_ci": [
+          17.65,
+          20.06
+        ],
+        "cer": 6.33,
+        "cer_nospace": 6.82,
+        "wer_lenient": 17.18,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 18.89,
+        "ins": 2.12,
+        "del": 1.7,
+        "sub": 15.07,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 26.6,
+        "wer_ci": [
+          25.3,
+          28.0
+        ],
+        "cer": 13.76,
+        "cer_nospace": 14.52,
+        "wer_lenient": 24.9,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 26.38,
+        "ins": 1.24,
+        "del": 7.85,
+        "sub": 17.51,
+        "runaway": 0.22
+      },
+      "kathbath": {
+        "n": 1959,
+        "wer": 18.28,
+        "wer_ci": [
+          17.56,
+          19.07
+        ],
+        "cer": 5.45,
+        "cer_nospace": 5.7,
+        "wer_lenient": 16.47,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 18.28,
+        "ins": 2.17,
+        "del": 1.5,
+        "sub": 14.61,
+        "runaway": 0.0
+      },
+      "svq": {
+        "n": 2000,
+        "wer": 28.1,
+        "wer_ci": [
+          27.11,
+          29.01
+        ],
+        "cer": 9.57,
+        "cer_nospace": 10.22,
+        "wer_lenient": 25.01,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 27.97,
+        "ins": 3.31,
+        "del": 2.07,
+        "sub": 22.71,
+        "runaway": 0.13
+      },
+      "urduspeech_cs": {
+        "n": 1698,
+        "wer": 47.04,
+        "wer_ci": [
+          45.6,
+          48.55
+        ],
+        "cer": 39.87,
+        "cer_nospace": 45.72,
+        "wer_lenient": 46.27,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 46.89,
+        "ins": 2.85,
+        "del": 12.45,
+        "sub": 31.74,
+        "runaway": 0.15
+      },
+      "urduspeech_std": {
+        "n": 1979,
+        "wer": 22.49,
+        "wer_ci": [
+          21.53,
+          23.47
+        ],
+        "cer": 12.07,
+        "cer_nospace": 12.68,
+        "wer_lenient": 21.39,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 22.45,
+        "ins": 1.72,
+        "del": 6.99,
+        "sub": 13.78,
+        "runaway": 0.04
+      }
+    }
+  },
+  "facebook__seamless-m4t-v2-large": {
+    "model": "facebook/seamless-m4t-v2-large",
+    "decoding": "beam 5",
+    "mean_core": {
+      "wer": 27.79,
+      "wer_lenient": 26.47,
+      "cer": 18.27,
+      "cer_nospace": 19.75,
+      "runaway": 1.7,
+      "ins": 5.13
+    },
+    "mean_rights_clear_wer": 18.88,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 29.16,
+        "wer_ci": [
+          27.55,
+          30.92
+        ],
+        "cer": 19.95,
+        "cer_nospace": 21.52,
+        "wer_lenient": 28.39,
+        "urdu_script_share": 99.9,
+        "wer_clamped": 29.08,
+        "ins": 4.47,
+        "del": 9.01,
+        "sub": 15.69,
+        "runaway": 0.08
+      },
+      "cv23": {
+        "n": 5087,
+        "wer": 16.41,
+        "wer_ci": [
+          15.31,
+          17.74
+        ],
+        "cer": 6.29,
+        "cer_nospace": 6.26,
+        "wer_lenient": 14.95,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 14.59,
+        "ins": 3.67,
+        "del": 1.56,
+        "sub": 11.18,
+        "runaway": 1.82
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 15.22,
+        "wer_ci": [
+          14.07,
+          16.38
+        ],
+        "cer": 6.18,
+        "cer_nospace": 6.49,
+        "wer_lenient": 12.48,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 15.22,
+        "ins": 1.8,
+        "del": 2.7,
+        "sub": 10.72,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 30.39,
+        "wer_ci": [
+          27.51,
+          33.52
+        ],
+        "cer": 19.73,
+        "cer_nospace": 20.73,
+        "wer_lenient": 29.71,
+        "urdu_script_share": 98.5,
+        "wer_clamped": 25.84,
+        "ins": 8.66,
+        "del": 5.78,
+        "sub": 15.96,
+        "runaway": 4.55
+      },
+      "kathbath": {
+        "n": 1959,
+        "wer": 13.5,
+        "wer_ci": [
+          12.81,
+          14.25
+        ],
+        "cer": 4.25,
+        "cer_nospace": 4.18,
+        "wer_lenient": 10.72,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 13.34,
+        "ins": 1.72,
+        "del": 2.12,
+        "sub": 9.65,
+        "runaway": 0.16
+      },
+      "svq": {
+        "n": 2000,
+        "wer": 24.32,
+        "wer_ci": [
+          22.91,
+          25.94
+        ],
+        "cer": 10.36,
+        "cer_nospace": 10.83,
+        "wer_lenient": 19.66,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 23.26,
+        "ins": 5.21,
+        "del": 1.81,
+        "sub": 17.3,
+        "runaway": 1.06
+      },
+      "urduspeech_cs": {
+        "n": 1698,
+        "wer": 58.29,
+        "wer_ci": [
+          56.42,
+          60.5
+        ],
+        "cer": 48.98,
+        "cer_nospace": 54.99,
+        "wer_lenient": 57.94,
+        "urdu_script_share": 96.8,
+        "wer_clamped": 55.83,
+        "ins": 7.52,
+        "del": 14.95,
+        "sub": 35.81,
+        "runaway": 2.46
+      },
+      "urduspeech_std": {
+        "n": 1979,
+        "wer": 31.57,
+        "wer_ci": [
+          29.71,
+          33.8
+        ],
+        "cer": 22.5,
+        "cer_nospace": 24.06,
+        "wer_lenient": 31.07,
+        "urdu_script_share": 99.2,
+        "wer_clamped": 28.73,
+        "ins": 8.09,
+        "del": 7.14,
+        "sub": 16.33,
+        "runaway": 2.84
+      }
+    }
+  },
+  "kingabzpro__whisper-large-v3-turbo-urdu": {
+    "model": "kingabzpro/whisper-large-v3-turbo-urdu",
+    "decoding": "greedy + temperature fallback",
+    "mean_core": {
+      "wer": 32.86,
+      "wer_lenient": 31.76,
+      "cer": 19.04,
+      "cer_nospace": 20.07,
+      "runaway": 0.41,
+      "ins": 2.28
+    },
+    "mean_rights_clear_wer": 25.8,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 31.78,
+        "wer_ci": [
+          29.93,
+          33.69
+        ],
+        "cer": 18.26,
+        "cer_nospace": 18.71,
+        "wer_lenient": 30.76,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 31.77,
+        "ins": 1.33,
+        "del": 13.45,
+        "sub": 17.0,
+        "runaway": 0.01
+      },
+      "cv23": {
+        "n": 5087,
+        "wer": 21.13,
+        "wer_ci": [
+          20.58,
+          21.71
+        ],
+        "cer": 7.08,
+        "cer_nospace": 7.44,
+        "wer_lenient": 19.74,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 21.0,
+        "ins": 2.45,
+        "del": 1.84,
+        "sub": 16.85,
+        "runaway": 0.13
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 24.28,
+        "wer_ci": [
+          22.88,
+          25.75
+        ],
+        "cer": 9.21,
+        "cer_nospace": 9.98,
+        "wer_lenient": 22.48,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 24.28,
+        "ins": 2.68,
+        "del": 2.77,
+        "sub": 18.83,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 36.91,
+        "wer_ci": [
+          35.08,
+          38.79
+        ],
+        "cer": 20.85,
+        "cer_nospace": 21.85,
+        "wer_lenient": 36.23,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 34.36,
+        "ins": 4.18,
+        "del": 10.04,
+        "sub": 22.69,
+        "runaway": 2.55
+      },
+      "kathbath": {
+        "n": 1959,
+        "wer": 20.87,
+        "wer_ci": [
+          20.11,
+          21.71
+        ],
+        "cer": 6.26,
+        "cer_nospace": 6.61,
+        "wer_lenient": 19.01,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 20.87,
+        "ins": 2.36,
+        "del": 1.4,
+        "sub": 17.11,
+        "runaway": 0.0
+      },
+      "svq": {
+        "n": 2000,
+        "wer": 32.89,
+        "wer_ci": [
+          31.91,
+          33.85
+        ],
+        "cer": 13.11,
+        "cer_nospace": 14.01,
+        "wer_lenient": 29.19,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 32.75,
+        "ins": 5.01,
+        "del": 2.27,
+        "sub": 25.61,
+        "runaway": 0.14
+      },
+      "urduspeech_cs": {
+        "n": 1698,
+        "wer": 60.43,
+        "wer_ci": [
+          59.06,
+          61.83
+        ],
+        "cer": 51.03,
+        "cer_nospace": 54.89,
+        "wer_lenient": 59.96,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 60.35,
+        "ins": 1.36,
+        "del": 32.93,
+        "sub": 26.14,
+        "runaway": 0.08
+      },
+      "urduspeech_std": {
+        "n": 1979,
+        "wer": 34.65,
+        "wer_ci": [
+          33.47,
+          35.8
+        ],
+        "cer": 20.57,
+        "cer_nospace": 21.02,
+        "wer_lenient": 34.11,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 34.52,
+        "ins": 1.63,
+        "del": 14.52,
+        "sub": 18.5,
+        "runaway": 0.13
+      }
+    }
+  },
+  "kingabzpro__whisper-large-v3-urdu": {
+    "model": "kingabzpro/whisper-large-v3-urdu",
+    "decoding": "greedy + temperature fallback",
+    "mean_core": {
+      "wer": 22.83,
+      "wer_lenient": 21.74,
+      "cer": 12.51,
+      "cer_nospace": 13.81,
+      "runaway": 0.19,
+      "ins": 2.13
+    },
+    "mean_rights_clear_wer": 19.95,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 15.41,
+        "wer_ci": [
+          14.39,
+          16.49
+        ],
+        "cer": 8.11,
+        "cer_nospace": 8.65,
+        "wer_lenient": 14.67,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 15.41,
+        "ins": 1.14,
+        "del": 4.65,
+        "sub": 9.62,
+        "runaway": 0.0
+      },
+      "cv23": {
+        "n": 5087,
+        "wer": 19.16,
+        "wer_ci": [
+          18.59,
+          19.69
+        ],
+        "cer": 6.29,
+        "cer_nospace": 6.61,
+        "wer_lenient": 17.67,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 18.99,
+        "ins": 2.39,
+        "del": 1.42,
+        "sub": 15.34,
+        "runaway": 0.17
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 20.09,
+        "wer_ci": [
+          18.75,
+          21.31
+        ],
+        "cer": 7.33,
+        "cer_nospace": 7.99,
+        "wer_lenient": 17.81,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 20.09,
+        "ins": 2.7,
+        "del": 1.47,
+        "sub": 15.93,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 22.43,
+        "wer_ci": [
+          21.1,
+          23.78
+        ],
+        "cer": 11.45,
+        "cer_nospace": 12.18,
+        "wer_lenient": 21.84,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 21.75,
+        "ins": 1.73,
+        "del": 5.74,
+        "sub": 14.96,
+        "runaway": 0.68
+      },
+      "kathbath": {
+        "n": 1959,
+        "wer": 18.11,
+        "wer_ci": [
+          17.41,
+          18.85
+        ],
+        "cer": 5.2,
+        "cer_nospace": 5.51,
+        "wer_lenient": 16.25,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 18.11,
+        "ins": 2.2,
+        "del": 1.07,
+        "sub": 14.84,
+        "runaway": 0.0
+      },
+      "svq": {
+        "n": 2000,
+        "wer": 28.78,
+        "wer_ci": [
+          27.86,
+          29.69
+        ],
+        "cer": 10.82,
+        "cer_nospace": 11.55,
+        "wer_lenient": 24.86,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 28.66,
+        "ins": 4.18,
+        "del": 2.02,
+        "sub": 22.58,
+        "runaway": 0.12
+      },
+      "urduspeech_cs": {
+        "n": 1698,
+        "wer": 44.86,
+        "wer_ci": [
+          43.3,
+          46.4
+        ],
+        "cer": 38.63,
+        "cer_nospace": 44.51,
+        "wer_lenient": 44.51,
+        "urdu_script_share": 99.9,
+        "wer_clamped": 44.49,
+        "ins": 3.16,
+        "del": 10.5,
+        "sub": 31.2,
+        "runaway": 0.37
+      },
+      "urduspeech_std": {
+        "n": 1979,
+        "wer": 19.76,
+        "wer_ci": [
+          18.88,
+          20.68
+        ],
+        "cer": 10.56,
+        "cer_nospace": 11.21,
+        "wer_lenient": 19.4,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 19.67,
+        "ins": 1.62,
+        "del": 5.62,
+        "sub": 12.52,
+        "runaway": 0.09
+      }
+    }
+  },
+  "openai__gpt-transcribe": {
+    "model": "OpenAI: gpt-transcribe",
+    "decoding": "API defaults, language given (languages[]=ur)",
+    "mean_core": {
+      "wer": null,
+      "wer_lenient": null,
+      "cer": null,
+      "cer_nospace": null,
+      "runaway": null,
+      "ins": null
+    },
+    "mean_rights_clear_wer": 23.01,
+    "sets": {
+      "cv23": {
+        "n": 5087,
+        "wer": 13.05,
+        "wer_ci": [
+          12.6,
+          13.51
+        ],
+        "cer": 4.3,
+        "cer_nospace": 4.25,
+        "wer_lenient": 11.62,
+        "urdu_script_share": 99.8,
+        "wer_clamped": 13.02,
+        "ins": 2.05,
+        "del": 1.69,
+        "sub": 9.31,
+        "runaway": 0.03
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 26.08,
+        "wer_ci": [
+          21.97,
+          30.25
+        ],
+        "cer": 17.17,
+        "cer_nospace": 20.26,
+        "wer_lenient": 24.11,
+        "urdu_script_share": 88.4,
+        "wer_clamped": 26.0,
+        "ins": 2.0,
+        "del": 1.71,
+        "sub": 22.37,
+        "runaway": 0.08
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 39.64,
+        "wer_ci": [
+          35.99,
+          43.28
+        ],
+        "cer": 30.56,
+        "cer_nospace": 36.1,
+        "wer_lenient": 39.59,
+        "urdu_script_share": 85.8,
+        "wer_clamped": 39.6,
+        "ins": 0.57,
+        "del": 6.39,
+        "sub": 32.68,
+        "runaway": 0.04
+      },
+      "kathbath": {
+        "n": 1959,
+        "wer": 13.26,
+        "wer_ci": [
+          12.46,
+          14.12
+        ],
+        "cer": 4.95,
+        "cer_nospace": 5.35,
+        "wer_lenient": 11.5,
+        "urdu_script_share": 98.3,
+        "wer_clamped": 13.23,
+        "ins": 1.77,
+        "del": 0.89,
+        "sub": 10.6,
+        "runaway": 0.03
+      },
+      "svq": {
+        "n": 2000,
+        "wer": 22.67,
+        "wer_ci": [
+          21.73,
+          23.63
+        ],
+        "cer": 9.73,
+        "cer_nospace": 10.29,
+        "wer_lenient": 17.3,
+        "urdu_script_share": 99.0,
+        "wer_clamped": 22.64,
+        "ins": 4.17,
+        "del": 1.97,
+        "sub": 16.54,
+        "runaway": 0.03
+      }
+    }
+  },
+  "openai__whisper-large-v3": {
+    "model": "openai/whisper-large-v3",
+    "decoding": "greedy + temperature fallback",
+    "mean_core": {
+      "wer": 23.96,
+      "wer_lenient": 22.91,
+      "cer": 13.3,
+      "cer_nospace": 14.56,
+      "runaway": 0.13,
+      "ins": 2.23
+    },
+    "mean_rights_clear_wer": 21.09,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 16.02,
+        "wer_ci": [
+          14.97,
+          17.1
+        ],
+        "cer": 9.0,
+        "cer_nospace": 9.5,
+        "wer_lenient": 15.31,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 16.02,
+        "ins": 1.15,
+        "del": 5.54,
+        "sub": 9.34,
+        "runaway": 0.0
+      },
+      "cv23": {
+        "n": 5087,
+        "wer": 20.93,
+        "wer_ci": [
+          20.36,
+          21.53
+        ],
+        "cer": 7.31,
+        "cer_nospace": 7.65,
+        "wer_lenient": 19.35,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 20.86,
+        "ins": 2.58,
+        "del": 1.89,
+        "sub": 16.46,
+        "runaway": 0.07
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 21.05,
+        "wer_ci": [
+          19.76,
+          22.33
+        ],
+        "cer": 7.49,
+        "cer_nospace": 8.16,
+        "wer_lenient": 18.93,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 21.05,
+        "ins": 2.74,
+        "del": 1.55,
+        "sub": 16.75,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 23.82,
+        "wer_ci": [
+          22.45,
+          25.24
+        ],
+        "cer": 12.76,
+        "cer_nospace": 13.54,
+        "wer_lenient": 23.13,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 23.5,
+        "ins": 1.37,
+        "del": 6.86,
+        "sub": 15.59,
+        "runaway": 0.32
+      },
+      "kathbath": {
+        "n": 1959,
+        "wer": 18.54,
+        "wer_ci": [
+          17.82,
+          19.38
+        ],
+        "cer": 5.51,
+        "cer_nospace": 5.83,
+        "wer_lenient": 17.02,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 18.53,
+        "ins": 2.35,
+        "del": 1.01,
+        "sub": 15.17,
+        "runaway": 0.01
+      },
+      "svq": {
+        "n": 2000,
+        "wer": 30.24,
+        "wer_ci": [
+          29.18,
+          31.19
+        ],
+        "cer": 11.36,
+        "cer_nospace": 12.1,
+        "wer_lenient": 26.55,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 30.16,
+        "ins": 4.24,
+        "del": 2.27,
+        "sub": 23.73,
+        "runaway": 0.08
+      },
+      "urduspeech_cs": {
+        "n": 1698,
+        "wer": 46.62,
+        "wer_ci": [
+          44.93,
+          48.28
+        ],
+        "cer": 39.43,
+        "cer_nospace": 44.98,
+        "wer_lenient": 46.28,
+        "urdu_script_share": 97.5,
+        "wer_clamped": 46.17,
+        "ins": 3.64,
+        "del": 10.97,
+        "sub": 32.01,
+        "runaway": 0.45
+      },
+      "urduspeech_std": {
+        "n": 1979,
+        "wer": 20.74,
+        "wer_ci": [
+          19.8,
+          21.81
+        ],
+        "cer": 11.63,
+        "cer_nospace": 12.29,
+        "wer_lenient": 20.34,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 20.69,
+        "ins": 1.8,
+        "del": 6.37,
+        "sub": 12.57,
+        "runaway": 0.05
+      }
+    }
+  },
+  "openai__whisper-large-v3-turbo": {
+    "model": "openai/whisper-large-v3-turbo",
+    "decoding": "greedy + temperature fallback",
+    "mean_core": {
+      "wer": 28.13,
+      "wer_lenient": 27.11,
+      "cer": 15.77,
+      "cer_nospace": 17.14,
+      "runaway": 0.28,
+      "ins": 2.32
+    },
+    "mean_rights_clear_wer": 24.98,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 19.61,
+        "wer_ci": [
+          18.27,
+          21.05
+        ],
+        "cer": 10.93,
+        "cer_nospace": 11.52,
+        "wer_lenient": 18.81,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 19.61,
+        "ins": 1.22,
+        "del": 6.81,
+        "sub": 11.58,
+        "runaway": 0.0
+      },
+      "cv23": {
+        "n": 5087,
+        "wer": 27.49,
+        "wer_ci": [
+          26.74,
+          28.23
+        ],
+        "cer": 11.65,
+        "cer_nospace": 12.47,
+        "wer_lenient": 25.95,
+        "urdu_script_share": 95.7,
+        "wer_clamped": 27.32,
+        "ins": 2.72,
+        "del": 3.27,
+        "sub": 21.51,
+        "runaway": 0.17
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 22.56,
+        "wer_ci": [
+          21.28,
+          23.78
+        ],
+        "cer": 7.82,
+        "cer_nospace": 8.51,
+        "wer_lenient": 20.73,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 22.56,
+        "ins": 2.73,
+        "del": 1.57,
+        "sub": 18.25,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 28.62,
+        "wer_ci": [
+          26.97,
+          30.27
+        ],
+        "cer": 15.59,
+        "cer_nospace": 16.53,
+        "wer_lenient": 28.0,
+        "urdu_script_share": 99.6,
+        "wer_clamped": 28.34,
+        "ins": 1.48,
+        "del": 8.37,
+        "sub": 18.76,
+        "runaway": 0.28
+      },
+      "kathbath": {
+        "n": 1959,
+        "wer": 21.27,
+        "wer_ci": [
+          20.42,
+          22.23
+        ],
+        "cer": 6.76,
+        "cer_nospace": 7.26,
+        "wer_lenient": 19.66,
+        "urdu_script_share": 99.5,
+        "wer_clamped": 21.25,
+        "ins": 2.4,
+        "del": 1.28,
+        "sub": 17.6,
+        "runaway": 0.02
+      },
+      "svq": {
+        "n": 2000,
+        "wer": 36.91,
+        "wer_ci": [
+          35.65,
+          38.07
+        ],
+        "cer": 17.3,
+        "cer_nospace": 18.86,
+        "wer_lenient": 33.58,
+        "urdu_script_share": 94.8,
+        "wer_clamped": 36.77,
+        "ins": 3.98,
+        "del": 3.93,
+        "sub": 29.0,
+        "runaway": 0.14
+      },
+      "urduspeech_cs": {
+        "n": 1698,
+        "wer": 52.88,
+        "wer_ci": [
+          50.79,
+          55.13
+        ],
+        "cer": 43.92,
+        "cer_nospace": 49.2,
+        "wer_lenient": 52.53,
+        "urdu_script_share": 96.6,
+        "wer_clamped": 51.45,
+        "ins": 3.92,
+        "del": 16.16,
+        "sub": 32.8,
+        "runaway": 1.43
+      },
+      "urduspeech_std": {
+        "n": 1979,
+        "wer": 24.46,
+        "wer_ci": [
+          23.38,
+          25.62
+        ],
+        "cer": 13.73,
+        "cer_nospace": 14.46,
+        "wer_lenient": 24.07,
+        "urdu_script_share": 99.9,
+        "wer_clamped": 24.38,
+        "ins": 1.74,
+        "del": 7.68,
+        "sub": 15.04,
+        "runaway": 0.08
+      }
+    }
+  },
+  "openai__whisper-large-v3-turbo__greedy": {
+    "model": "openai/whisper-large-v3-turbo",
+    "decoding": "greedy",
+    "mean_core": {
+      "wer": 40.52,
+      "wer_lenient": 39.47,
+      "cer": 27.33,
+      "cer_nospace": 28.83,
+      "runaway": 11.86,
+      "ins": 14.33
+    },
+    "mean_rights_clear_wer": 26.93,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 22.54,
+        "wer_ci": [
+          18.93,
+          27.21
+        ],
+        "cer": 13.38,
+        "cer_nospace": 13.89,
+        "wer_lenient": 21.74,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 19.97,
+        "ins": 3.82,
+        "del": 6.85,
+        "sub": 11.87,
+        "runaway": 2.57
+      },
+      "cv23": {
+        "n": 5087,
+        "wer": 28.49,
+        "wer_ci": [
+          27.35,
+          29.74
+        ],
+        "cer": 12.75,
+        "cer_nospace": 13.56,
+        "wer_lenient": 26.94,
+        "urdu_script_share": 96.1,
+        "wer_clamped": 27.32,
+        "ins": 3.73,
+        "del": 3.21,
+        "sub": 21.55,
+        "runaway": 1.17
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 22.56,
+        "wer_ci": [
+          21.28,
+          23.78
+        ],
+        "cer": 7.82,
+        "cer_nospace": 8.51,
+        "wer_lenient": 20.73,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 22.56,
+        "ins": 2.73,
+        "del": 1.57,
+        "sub": 18.25,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 34.93,
+        "wer_ci": [
+          29.62,
+          40.24
+        ],
+        "cer": 23.97,
+        "cer_nospace": 25.54,
+        "wer_lenient": 34.29,
+        "urdu_script_share": 99.6,
+        "wer_clamped": 28.5,
+        "ins": 7.61,
+        "del": 8.28,
+        "sub": 19.04,
+        "runaway": 6.43
+      },
+      "kathbath": {
+        "n": 1959,
+        "wer": 21.75,
+        "wer_ci": [
+          20.64,
+          23.28
+        ],
+        "cer": 7.26,
+        "cer_nospace": 7.76,
+        "wer_lenient": 20.14,
+        "urdu_script_share": 99.5,
+        "wer_clamped": 21.29,
+        "ins": 2.86,
+        "del": 1.26,
+        "sub": 17.63,
+        "runaway": 0.46
+      },
+      "svq": {
+        "n": 2000,
+        "wer": 36.99,
+        "wer_ci": [
+          35.74,
+          38.15
+        ],
+        "cer": 17.23,
+        "cer_nospace": 18.75,
+        "wer_lenient": 33.62,
+        "urdu_script_share": 94.9,
+        "wer_clamped": 36.8,
+        "ins": 4.03,
+        "del": 3.98,
+        "sub": 28.98,
+        "runaway": 0.19
+      },
+      "urduspeech_cs": {
+        "n": 1698,
+        "wer": 121.29,
+        "wer_ci": [
+          112.7,
+          130.85
+        ],
+        "cer": 104.45,
+        "cer_nospace": 109.93,
+        "wer_lenient": 120.81,
+        "urdu_script_share": 97.5,
+        "wer_clamped": 56.43,
+        "ins": 70.15,
+        "del": 11.22,
+        "sub": 39.92,
+        "runaway": 64.86
+      },
+      "urduspeech_std": {
+        "n": 1979,
+        "wer": 32.06,
+        "wer_ci": [
+          28.24,
+          36.58
+        ],
+        "cer": 21.68,
+        "cer_nospace": 22.59,
+        "wer_lenient": 31.65,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 24.54,
+        "ins": 9.44,
+        "del": 7.21,
+        "sub": 15.41,
+        "runaway": 7.52
+      }
+    }
+  },
+  "openai__whisper-large-v3__greedy": {
+    "model": "openai/whisper-large-v3",
+    "decoding": "greedy",
+    "mean_core": {
+      "wer": 27.84,
+      "wer_lenient": 26.78,
+      "cer": 16.64,
+      "cer_nospace": 17.92,
+      "runaway": 3.69,
+      "ins": 5.9
+    },
+    "mean_rights_clear_wer": 21.35,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 16.01,
+        "wer_ci": [
+          14.97,
+          17.09
+        ],
+        "cer": 9.0,
+        "cer_nospace": 9.5,
+        "wer_lenient": 15.3,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 16.01,
+        "ins": 1.14,
+        "del": 5.55,
+        "sub": 9.32,
+        "runaway": 0.0
+      },
+      "cv23": {
+        "n": 5087,
+        "wer": 20.96,
+        "wer_ci": [
+          20.39,
+          21.57
+        ],
+        "cer": 7.32,
+        "cer_nospace": 7.66,
+        "wer_lenient": 19.37,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 20.88,
+        "ins": 2.59,
+        "del": 1.89,
+        "sub": 16.48,
+        "runaway": 0.08
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 21.07,
+        "wer_ci": [
+          19.81,
+          22.35
+        ],
+        "cer": 7.5,
+        "cer_nospace": 8.17,
+        "wer_lenient": 18.94,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 21.07,
+        "ins": 2.73,
+        "del": 1.55,
+        "sub": 16.79,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 24.35,
+        "wer_ci": [
+          22.48,
+          26.63
+        ],
+        "cer": 13.22,
+        "cer_nospace": 13.98,
+        "wer_lenient": 23.65,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 23.24,
+        "ins": 2.15,
+        "del": 6.58,
+        "sub": 15.62,
+        "runaway": 1.11
+      },
+      "kathbath": {
+        "n": 1959,
+        "wer": 19.01,
+        "wer_ci": [
+          17.95,
+          20.33
+        ],
+        "cer": 6.02,
+        "cer_nospace": 6.34,
+        "wer_lenient": 17.49,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 18.54,
+        "ins": 2.79,
+        "del": 1.02,
+        "sub": 15.2,
+        "runaway": 0.47
+      },
+      "svq": {
+        "n": 2000,
+        "wer": 30.23,
+        "wer_ci": [
+          29.18,
+          31.19
+        ],
+        "cer": 11.36,
+        "cer_nospace": 12.09,
+        "wer_lenient": 26.54,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 30.15,
+        "ins": 4.25,
+        "del": 2.27,
+        "sub": 23.71,
+        "runaway": 0.08
+      },
+      "urduspeech_cs": {
+        "n": 1698,
+        "wer": 69.95,
+        "wer_ci": [
+          64.96,
+          75.45
+        ],
+        "cer": 59.3,
+        "cer_nospace": 64.99,
+        "wer_lenient": 69.57,
+        "urdu_script_share": 97.6,
+        "wer_clamped": 48.72,
+        "ins": 25.16,
+        "del": 9.45,
+        "sub": 35.35,
+        "runaway": 21.23
+      },
+      "urduspeech_std": {
+        "n": 1979,
+        "wer": 23.53,
+        "wer_ci": [
+          21.09,
+          26.69
+        ],
+        "cer": 14.15,
+        "cer_nospace": 14.78,
+        "wer_lenient": 23.13,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 20.62,
+        "ins": 4.71,
+        "del": 5.96,
+        "sub": 12.86,
+        "runaway": 2.91
+      }
+    }
+  },
+  "ours-turbo-clean": {
+    "model": "runs/turbo-ur-clean/best",
+    "decoding": "greedy + temperature fallback",
+    "mean_core": {
+      "wer": 17.09,
+      "wer_lenient": 16.07,
+      "cer": 9.68,
+      "cer_nospace": 10.8,
+      "runaway": 0.06,
+      "ins": 2.37
+    },
+    "mean_rights_clear_wer": 12.61,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 12.83,
+        "wer_ci": [
+          11.97,
+          13.85
+        ],
+        "cer": 6.52,
+        "cer_nospace": 6.85,
+        "wer_lenient": 12.07,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 12.83,
+        "ins": 2.17,
+        "del": 2.76,
+        "sub": 7.89,
+        "runaway": 0.0
+      },
+      "cv23": {
+        "n": 5087,
+        "wer": 14.63,
+        "wer_ci": [
+          14.1,
+          15.1
+        ],
+        "cer": 4.65,
+        "cer_nospace": 4.68,
+        "wer_lenient": 13.22,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 14.5,
+        "ins": 2.28,
+        "del": 1.3,
+        "sub": 11.04,
+        "runaway": 0.13
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 14.07,
+        "wer_ci": [
+          13.07,
+          15.15
+        ],
+        "cer": 4.79,
+        "cer_nospace": 4.92,
+        "wer_lenient": 12.17,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 14.07,
+        "ins": 2.34,
+        "del": 1.43,
+        "sub": 10.3,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 10.37,
+        "wer_ci": [
+          9.58,
+          11.25
+        ],
+        "cer": 4.91,
+        "cer_nospace": 5.2,
+        "wer_lenient": 9.82,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 10.22,
+        "ins": 1.91,
+        "del": 1.43,
+        "sub": 7.03,
+        "runaway": 0.15
+      },
+      "kathbath": {
+        "n": 1959,
+        "wer": 11.37,
+        "wer_ci": [
+          10.8,
+          12.0
+        ],
+        "cer": 3.15,
+        "cer_nospace": 3.22,
+        "wer_lenient": 9.6,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 11.37,
+        "ins": 1.69,
+        "del": 0.74,
+        "sub": 8.94,
+        "runaway": 0.0
+      },
+      "svq": {
+        "n": 2000,
+        "wer": 23.04,
+        "wer_ci": [
+          22.17,
+          23.84
+        ],
+        "cer": 8.6,
+        "cer_nospace": 8.92,
+        "wer_lenient": 18.23,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 22.98,
+        "ins": 4.46,
+        "del": 1.57,
+        "sub": 17.01,
+        "runaway": 0.06
+      },
+      "urduspeech_cs": {
+        "n": 1698,
+        "wer": 39.91,
+        "wer_ci": [
+          38.52,
+          41.31
+        ],
+        "cer": 34.92,
+        "cer_nospace": 41.36,
+        "wer_lenient": 39.49,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 39.81,
+        "ins": 3.46,
+        "del": 5.13,
+        "sub": 31.33,
+        "runaway": 0.1
+      },
+      "urduspeech_std": {
+        "n": 1979,
+        "wer": 16.47,
+        "wer_ci": [
+          15.63,
+          17.34
+        ],
+        "cer": 8.83,
+        "cer_nospace": 9.34,
+        "wer_lenient": 16.11,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 16.41,
+        "ins": 2.72,
+        "del": 3.11,
+        "sub": 10.64,
+        "runaway": 0.06
+      }
+    }
+  },
+  "ours-turbo-clean-en": {
+    "model": "runs/turbo-ur-clean-en/best",
+    "decoding": "greedy + temperature fallback",
+    "mean_core": {
+      "wer": 17.59,
+      "wer_lenient": 16.56,
+      "cer": 9.96,
+      "cer_nospace": 11.06,
+      "runaway": 0.09,
+      "ins": 2.31
+    },
+    "mean_rights_clear_wer": 13.02,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 13.38,
+        "wer_ci": [
+          12.45,
+          14.43
+        ],
+        "cer": 6.75,
+        "cer_nospace": 7.09,
+        "wer_lenient": 12.63,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 13.38,
+        "ins": 2.17,
+        "del": 2.85,
+        "sub": 8.36,
+        "runaway": 0.0
+      },
+      "cv23": {
+        "n": 5087,
+        "wer": 15.27,
+        "wer_ci": [
+          14.72,
+          15.82
+        ],
+        "cer": 4.94,
+        "cer_nospace": 4.97,
+        "wer_lenient": 13.85,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 14.97,
+        "ins": 2.41,
+        "del": 1.47,
+        "sub": 11.39,
+        "runaway": 0.3
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 14.28,
+        "wer_ci": [
+          13.29,
+          15.3
+        ],
+        "cer": 4.98,
+        "cer_nospace": 5.21,
+        "wer_lenient": 12.31,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 14.28,
+        "ins": 2.15,
+        "del": 1.47,
+        "sub": 10.66,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 10.87,
+        "wer_ci": [
+          10.06,
+          11.77
+        ],
+        "cer": 5.17,
+        "cer_nospace": 5.47,
+        "wer_lenient": 10.33,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 10.72,
+        "ins": 1.98,
+        "del": 1.48,
+        "sub": 7.41,
+        "runaway": 0.15
+      },
+      "kathbath": {
+        "n": 1959,
+        "wer": 11.67,
+        "wer_ci": [
+          11.1,
+          12.33
+        ],
+        "cer": 3.25,
+        "cer_nospace": 3.33,
+        "wer_lenient": 9.91,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 11.67,
+        "ins": 1.66,
+        "del": 0.8,
+        "sub": 9.21,
+        "runaway": 0.0
+      },
+      "svq": {
+        "n": 2000,
+        "wer": 23.9,
+        "wer_ci": [
+          22.99,
+          24.76
+        ],
+        "cer": 8.96,
+        "cer_nospace": 9.29,
+        "wer_lenient": 18.82,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 23.89,
+        "ins": 4.48,
+        "del": 1.86,
+        "sub": 17.56,
+        "runaway": 0.01
+      },
+      "urduspeech_cs": {
+        "n": 1698,
+        "wer": 40.55,
+        "wer_ci": [
+          39.1,
+          41.96
+        ],
+        "cer": 35.63,
+        "cer_nospace": 41.8,
+        "wer_lenient": 40.13,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 40.45,
+        "ins": 3.32,
+        "del": 7.42,
+        "sub": 29.81,
+        "runaway": 0.1
+      },
+      "urduspeech_std": {
+        "n": 1979,
+        "wer": 17.1,
+        "wer_ci": [
+          16.28,
+          18.0
+        ],
+        "cer": 8.99,
+        "cer_nospace": 9.52,
+        "wer_lenient": 16.73,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 17.03,
+        "ins": 2.51,
+        "del": 3.29,
+        "sub": 11.3,
+        "runaway": 0.07
+      }
+    }
+  },
+  "ours-turbo-rights-clear": {
+    "model": "runs/turbo-ur-clean-en/blend50",
+    "decoding": "greedy + temperature fallback",
+    "mean_core": {
+      "wer": 17.1,
+      "wer_lenient": 16.06,
+      "cer": 9.72,
+      "cer_nospace": 10.82,
+      "runaway": 0.06,
+      "ins": 2.32
+    },
+    "mean_rights_clear_wer": 12.61,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 12.9,
+        "wer_ci": [
+          11.99,
+          13.94
+        ],
+        "cer": 6.56,
+        "cer_nospace": 6.89,
+        "wer_lenient": 12.16,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 12.9,
+        "ins": 2.17,
+        "del": 2.76,
+        "sub": 7.97,
+        "runaway": 0.0
+      },
+      "cv23": {
+        "n": 5087,
+        "wer": 14.59,
+        "wer_ci": [
+          14.04,
+          15.09
+        ],
+        "cer": 4.61,
+        "cer_nospace": 4.64,
+        "wer_lenient": 13.17,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 14.46,
+        "ins": 2.23,
+        "del": 1.38,
+        "sub": 10.98,
+        "runaway": 0.13
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 13.94,
+        "wer_ci": [
+          13.01,
+          14.89
+        ],
+        "cer": 4.78,
+        "cer_nospace": 4.98,
+        "wer_lenient": 11.96,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 13.94,
+        "ins": 2.27,
+        "del": 1.37,
+        "sub": 10.3,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 10.54,
+        "wer_ci": [
+          9.79,
+          11.45
+        ],
+        "cer": 4.97,
+        "cer_nospace": 5.26,
+        "wer_lenient": 9.99,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 10.38,
+        "ins": 1.96,
+        "del": 1.41,
+        "sub": 7.17,
+        "runaway": 0.16
+      },
+      "kathbath": {
+        "n": 1959,
+        "wer": 11.35,
+        "wer_ci": [
+          10.78,
+          11.96
+        ],
+        "cer": 3.15,
+        "cer_nospace": 3.22,
+        "wer_lenient": 9.59,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 11.35,
+        "ins": 1.68,
+        "del": 0.78,
+        "sub": 8.9,
+        "runaway": 0.0
+      },
+      "svq": {
+        "n": 2000,
+        "wer": 23.29,
+        "wer_ci": [
+          22.42,
+          24.11
+        ],
+        "cer": 8.76,
+        "cer_nospace": 9.09,
+        "wer_lenient": 18.26,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 23.27,
+        "ins": 4.54,
+        "del": 1.65,
+        "sub": 17.09,
+        "runaway": 0.02
+      },
+      "urduspeech_cs": {
+        "n": 1698,
+        "wer": 39.96,
+        "wer_ci": [
+          38.58,
+          41.31
+        ],
+        "cer": 35.16,
+        "cer_nospace": 41.47,
+        "wer_lenient": 39.54,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 39.86,
+        "ins": 3.38,
+        "del": 6.17,
+        "sub": 30.41,
+        "runaway": 0.1
+      },
+      "urduspeech_std": {
+        "n": 1979,
+        "wer": 16.41,
+        "wer_ci": [
+          15.55,
+          17.3
+        ],
+        "cer": 8.79,
+        "cer_nospace": 9.31,
+        "wer_lenient": 16.03,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 16.35,
+        "ins": 2.52,
+        "del": 3.23,
+        "sub": 10.66,
+        "runaway": 0.06
+      }
+    }
+  },
+  "ours-turbo-v1": {
+    "model": "runs/turbo-ur-v1/best",
+    "decoding": "greedy + temperature fallback",
+    "mean_core": {
+      "wer": 13.17,
+      "wer_lenient": 12.12,
+      "cer": 6.53,
+      "cer_nospace": 7.05,
+      "runaway": 0.06,
+      "ins": 2.47
+    },
+    "mean_rights_clear_wer": 12.67,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 12.16,
+        "wer_ci": [
+          11.28,
+          13.05
+        ],
+        "cer": 7.78,
+        "cer_nospace": 8.75,
+        "wer_lenient": 11.46,
+        "urdu_script_share": 97.3,
+        "wer_clamped": 12.16,
+        "ins": 2.13,
+        "del": 2.15,
+        "sub": 7.88,
+        "runaway": 0.0
+      },
+      "cv23": {
+        "n": 5087,
+        "wer": 14.36,
+        "wer_ci": [
+          13.87,
+          14.83
+        ],
+        "cer": 4.52,
+        "cer_nospace": 4.53,
+        "wer_lenient": 12.98,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 14.26,
+        "ins": 2.31,
+        "del": 1.19,
+        "sub": 10.86,
+        "runaway": 0.1
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 14.7,
+        "wer_ci": [
+          13.67,
+          15.8
+        ],
+        "cer": 5.15,
+        "cer_nospace": 5.36,
+        "wer_lenient": 12.48,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 14.7,
+        "ins": 2.64,
+        "del": 1.25,
+        "sub": 10.81,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 10.11,
+        "wer_ci": [
+          9.39,
+          10.91
+        ],
+        "cer": 4.68,
+        "cer_nospace": 4.93,
+        "wer_lenient": 9.56,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 9.98,
+        "ins": 1.98,
+        "del": 1.28,
+        "sub": 6.85,
+        "runaway": 0.13
+      },
+      "kathbath": {
+        "n": 1959,
+        "wer": 11.52,
+        "wer_ci": [
+          10.93,
+          12.16
+        ],
+        "cer": 3.21,
+        "cer_nospace": 3.28,
+        "wer_lenient": 9.74,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 11.52,
+        "ins": 1.79,
+        "del": 0.68,
+        "sub": 9.05,
+        "runaway": 0.0
+      },
+      "svq": {
+        "n": 2000,
+        "wer": 23.0,
+        "wer_ci": [
+          22.08,
+          23.96
+        ],
+        "cer": 9.13,
+        "cer_nospace": 9.49,
+        "wer_lenient": 17.71,
+        "urdu_script_share": 99.7,
+        "wer_clamped": 22.78,
+        "ins": 5.01,
+        "del": 1.43,
+        "sub": 16.57,
+        "runaway": 0.22
+      },
+      "urduspeech_cs": {
+        "n": 1698,
+        "wer": 15.17,
+        "wer_ci": [
+          14.5,
+          15.88
+        ],
+        "cer": 11.54,
+        "cer_nospace": 12.92,
+        "wer_lenient": 14.79,
+        "urdu_script_share": 68.5,
+        "wer_clamped": 15.12,
+        "ins": 3.73,
+        "del": 2.38,
+        "sub": 9.06,
+        "runaway": 0.05
+      },
+      "urduspeech_std": {
+        "n": 1979,
+        "wer": 14.17,
+        "wer_ci": [
+          13.36,
+          15.05
+        ],
+        "cer": 8.82,
+        "cer_nospace": 9.58,
+        "wer_lenient": 13.81,
+        "urdu_script_share": 98.4,
+        "wer_clamped": 14.06,
+        "ins": 2.72,
+        "del": 2.42,
+        "sub": 9.03,
+        "runaway": 0.11
+      }
+    }
+  },
+  "ours-turbo-v2": {
+    "model": "runs/turbo-ur-v2/best",
+    "decoding": "greedy + temperature fallback",
+    "mean_core": {
+      "wer": 12.89,
+      "wer_lenient": 11.85,
+      "cer": 6.41,
+      "cer_nospace": 6.9,
+      "runaway": 0.04,
+      "ins": 2.39
+    },
+    "mean_rights_clear_wer": 12.39,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 11.74,
+        "wer_ci": [
+          10.84,
+          12.68
+        ],
+        "cer": 7.44,
+        "cer_nospace": 8.3,
+        "wer_lenient": 10.99,
+        "urdu_script_share": 97.8,
+        "wer_clamped": 11.74,
+        "ins": 2.19,
+        "del": 2.23,
+        "sub": 7.32,
+        "runaway": 0.0
+      },
+      "cv23": {
+        "n": 5087,
+        "wer": 13.85,
+        "wer_ci": [
+          13.38,
+          14.32
+        ],
+        "cer": 4.3,
+        "cer_nospace": 4.31,
+        "wer_lenient": 12.45,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 13.78,
+        "ins": 2.14,
+        "del": 1.29,
+        "sub": 10.41,
+        "runaway": 0.07
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 14.13,
+        "wer_ci": [
+          13.04,
+          15.24
+        ],
+        "cer": 4.88,
+        "cer_nospace": 5.06,
+        "wer_lenient": 12.05,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 14.13,
+        "ins": 2.45,
+        "del": 1.37,
+        "sub": 10.31,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 10.34,
+        "wer_ci": [
+          9.62,
+          11.28
+        ],
+        "cer": 4.84,
+        "cer_nospace": 5.11,
+        "wer_lenient": 9.78,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 10.2,
+        "ins": 1.93,
+        "del": 1.42,
+        "sub": 6.98,
+        "runaway": 0.14
+      },
+      "kathbath": {
+        "n": 1959,
+        "wer": 11.26,
+        "wer_ci": [
+          10.7,
+          11.91
+        ],
+        "cer": 3.14,
+        "cer_nospace": 3.19,
+        "wer_lenient": 9.5,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 11.26,
+        "ins": 1.72,
+        "del": 0.72,
+        "sub": 8.81,
+        "runaway": 0.0
+      },
+      "svq": {
+        "n": 2000,
+        "wer": 23.21,
+        "wer_ci": [
+          22.32,
+          24.09
+        ],
+        "cer": 8.98,
+        "cer_nospace": 9.3,
+        "wer_lenient": 17.97,
+        "urdu_script_share": 99.9,
+        "wer_clamped": 23.14,
+        "ins": 4.85,
+        "del": 1.53,
+        "sub": 16.83,
+        "runaway": 0.07
+      },
+      "urduspeech_cs": {
+        "n": 1698,
+        "wer": 15.05,
+        "wer_ci": [
+          14.34,
+          15.73
+        ],
+        "cer": 11.49,
+        "cer_nospace": 12.86,
+        "wer_lenient": 14.67,
+        "urdu_script_share": 68.1,
+        "wer_clamped": 15.02,
+        "ins": 3.66,
+        "del": 2.43,
+        "sub": 8.96,
+        "runaway": 0.03
+      },
+      "urduspeech_std": {
+        "n": 1979,
+        "wer": 13.88,
+        "wer_ci": [
+          13.06,
+          14.77
+        ],
+        "cer": 8.75,
+        "cer_nospace": 9.49,
+        "wer_lenient": 13.51,
+        "urdu_script_share": 98.3,
+        "wer_clamped": 13.86,
+        "ins": 2.67,
+        "del": 2.69,
+        "sub": 8.53,
+        "runaway": 0.02
+      }
+    }
+  },
+  "stock-turbo-Q8_0.gguf": {
+    "model": "export/stock-turbo-Q8_0.gguf",
+    "decoding": "transcribe.cpp defaults (greedy + fallback, timestamps on)",
+    "mean_core": {
+      "wer": null,
+      "wer_lenient": null,
+      "cer": null,
+      "cer_nospace": null,
+      "runaway": null,
+      "ins": null
+    },
+    "mean_rights_clear_wer": null,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 19.49,
+        "wer_ci": [
+          18.24,
+          20.84
+        ],
+        "cer": 10.71,
+        "cer_nospace": 11.38,
+        "wer_lenient": 18.7,
+        "urdu_script_share": 99.6,
+        "wer_clamped": 19.49,
+        "ins": 1.26,
+        "del": 6.38,
+        "sub": 11.85,
+        "runaway": 0.0
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 22.59,
+        "wer_ci": [
+          21.3,
+          23.86
+        ],
+        "cer": 7.77,
+        "cer_nospace": 8.46,
+        "wer_lenient": 20.83,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 22.59,
+        "ins": 2.68,
+        "del": 1.56,
+        "sub": 18.35,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 28.36,
+        "wer_ci": [
+          26.72,
+          30.08
+        ],
+        "cer": 15.51,
+        "cer_nospace": 16.61,
+        "wer_lenient": 27.78,
+        "urdu_script_share": 96.2,
+        "wer_clamped": 27.93,
+        "ins": 1.57,
+        "del": 7.84,
+        "sub": 18.94,
+        "runaway": 0.43
+      }
+    }
+  },
+  "urdu-asr__whisper-large-v3-ur": {
+    "model": "urdu-asr/whisper-large-v3-ur",
+    "decoding": "greedy + temperature fallback",
+    "mean_core": {
+      "wer": 21.1,
+      "wer_lenient": 19.98,
+      "cer": 12.01,
+      "cer_nospace": 13.2,
+      "runaway": 0.16,
+      "ins": 2.18
+    },
+    "mean_rights_clear_wer": 16.86,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 15.72,
+        "wer_ci": [
+          14.69,
+          16.88
+        ],
+        "cer": 8.5,
+        "cer_nospace": 8.99,
+        "wer_lenient": 14.82,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 15.71,
+        "ins": 1.5,
+        "del": 4.79,
+        "sub": 9.43,
+        "runaway": 0.01
+      },
+      "cv23": {
+        "n": 5087,
+        "wer": 15.6,
+        "wer_ci": [
+          15.07,
+          16.12
+        ],
+        "cer": 5.06,
+        "cer_nospace": 5.24,
+        "wer_lenient": 14.17,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 15.41,
+        "ins": 2.34,
+        "del": 1.08,
+        "sub": 12.18,
+        "runaway": 0.19
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 13.15,
+        "wer_ci": [
+          12.11,
+          14.19
+        ],
+        "cer": 4.25,
+        "cer_nospace": 4.49,
+        "wer_lenient": 11.59,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 13.15,
+        "ins": 1.9,
+        "del": 1.15,
+        "sub": 10.1,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 22.67,
+        "wer_ci": [
+          21.4,
+          24.01
+        ],
+        "cer": 11.92,
+        "cer_nospace": 12.66,
+        "wer_lenient": 21.55,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 21.97,
+        "ins": 2.16,
+        "del": 5.72,
+        "sub": 14.79,
+        "runaway": 0.7
+      },
+      "kathbath": {
+        "n": 1959,
+        "wer": 16.0,
+        "wer_ci": [
+          15.32,
+          16.74
+        ],
+        "cer": 4.68,
+        "cer_nospace": 4.89,
+        "wer_lenient": 14.39,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 16.0,
+        "ins": 2.17,
+        "del": 1.0,
+        "sub": 12.82,
+        "runaway": 0.0
+      },
+      "svq": {
+        "n": 2000,
+        "wer": 25.21,
+        "wer_ci": [
+          24.33,
+          26.07
+        ],
+        "cer": 8.13,
+        "cer_nospace": 8.59,
+        "wer_lenient": 22.07,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 25.1,
+        "ins": 3.23,
+        "del": 1.79,
+        "sub": 20.2,
+        "runaway": 0.11
+      },
+      "urduspeech_cs": {
+        "n": 1698,
+        "wer": 45.3,
+        "wer_ci": [
+          43.76,
+          46.81
+        ],
+        "cer": 38.95,
+        "cer_nospace": 44.81,
+        "wer_lenient": 44.74,
+        "urdu_script_share": 99.9,
+        "wer_clamped": 45.08,
+        "ins": 3.36,
+        "del": 10.48,
+        "sub": 31.46,
+        "runaway": 0.22
+      },
+      "urduspeech_std": {
+        "n": 1979,
+        "wer": 19.26,
+        "wer_ci": [
+          18.33,
+          20.22
+        ],
+        "cer": 10.71,
+        "cer_nospace": 11.31,
+        "wer_lenient": 18.62,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 19.23,
+        "ins": 1.86,
+        "del": 5.68,
+        "sub": 11.73,
+        "runaway": 0.03
+      }
+    }
+  },
+  "urdu-fast-clean-fc110-long": {
+    "model": "export/fast/urdu-fast-clean-fc110-long-Q8_0.gguf",
+    "decoding": "transcribe.cpp defaults (greedy + fallback, timestamps on)",
+    "mean_core": {
+      "wer": 21.92,
+      "wer_lenient": 20.98,
+      "cer": 12.35,
+      "cer_nospace": 13.67,
+      "runaway": 0.04,
+      "ins": 2.49
+    },
+    "mean_rights_clear_wer": 16.09,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 17.91,
+        "wer_ci": [
+          16.75,
+          19.13
+        ],
+        "cer": 9.73,
+        "cer_nospace": 10.38,
+        "wer_lenient": 17.22,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 17.91,
+        "ins": 2.3,
+        "del": 4.3,
+        "sub": 11.31,
+        "runaway": 0.0
+      },
+      "cv23": {
+        "n": 5087,
+        "wer": 18.84,
+        "wer_ci": [
+          18.3,
+          19.36
+        ],
+        "cer": 6.96,
+        "cer_nospace": 7.21,
+        "wer_lenient": 17.48,
+        "urdu_script_share": 99.7,
+        "wer_clamped": 18.8,
+        "ins": 2.5,
+        "del": 2.26,
+        "sub": 14.08,
+        "runaway": 0.04
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 19.3,
+        "wer_ci": [
+          18.14,
+          20.45
+        ],
+        "cer": 7.3,
+        "cer_nospace": 7.77,
+        "wer_lenient": 17.8,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 19.3,
+        "ins": 2.49,
+        "del": 2.46,
+        "sub": 14.34,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 12.87,
+        "wer_ci": [
+          12.04,
+          13.83
+        ],
+        "cer": 6.29,
+        "cer_nospace": 6.74,
+        "wer_lenient": 12.32,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 12.76,
+        "ins": 2.22,
+        "del": 1.71,
+        "sub": 8.95,
+        "runaway": 0.11
+      },
+      "kathbath": {
+        "n": 1959,
+        "wer": 13.34,
+        "wer_ci": [
+          12.72,
+          14.02
+        ],
+        "cer": 4.08,
+        "cer_nospace": 4.27,
+        "wer_lenient": 11.56,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 13.34,
+        "ins": 1.92,
+        "del": 0.91,
+        "sub": 10.52,
+        "runaway": 0.0
+      },
+      "svq": {
+        "n": 2000,
+        "wer": 27.93,
+        "wer_ci": [
+          27.0,
+          28.78
+        ],
+        "cer": 11.7,
+        "cer_nospace": 12.4,
+        "wer_lenient": 22.83,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 27.9,
+        "ins": 4.99,
+        "del": 2.18,
+        "sub": 20.76,
+        "runaway": 0.03
+      },
+      "urduspeech_cs": {
+        "n": 1698,
+        "wer": 46.01,
+        "wer_ci": [
+          44.76,
+          47.25
+        ],
+        "cer": 38.38,
+        "cer_nospace": 44.67,
+        "wer_lenient": 45.65,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 45.94,
+        "ins": 3.22,
+        "del": 9.35,
+        "sub": 33.45,
+        "runaway": 0.07
+      },
+      "urduspeech_std": {
+        "n": 1979,
+        "wer": 25.17,
+        "wer_ci": [
+          24.25,
+          26.07
+        ],
+        "cer": 13.74,
+        "cer_nospace": 14.66,
+        "wer_lenient": 24.85,
+        "urdu_script_share": 99.3,
+        "wer_clamped": 25.12,
+        "ins": 2.76,
+        "del": 5.71,
+        "sub": 16.7,
+        "runaway": 0.05
+      }
+    }
+  },
+  "urdu-fast-clean-gigaam": {
+    "model": "export/fast/urdu-fast-clean-gigaam-Q8_0.gguf",
+    "decoding": "transcribe.cpp defaults (greedy + fallback, timestamps on)",
+    "mean_core": {
+      "wer": 20.07,
+      "wer_lenient": 18.99,
+      "cer": 10.71,
+      "cer_nospace": 11.86,
+      "runaway": 0.04,
+      "ins": 2.25
+    },
+    "mean_rights_clear_wer": 14.12,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 15.84,
+        "wer_ci": [
+          14.77,
+          17.02
+        ],
+        "cer": 7.71,
+        "cer_nospace": 8.13,
+        "wer_lenient": 15.14,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 15.84,
+        "ins": 2.13,
+        "del": 3.39,
+        "sub": 10.31,
+        "runaway": 0.0
+      },
+      "cv23": {
+        "n": 5087,
+        "wer": 17.09,
+        "wer_ci": [
+          16.56,
+          17.59
+        ],
+        "cer": 5.23,
+        "cer_nospace": 5.32,
+        "wer_lenient": 15.71,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 17.06,
+        "ins": 2.25,
+        "del": 1.7,
+        "sub": 13.13,
+        "runaway": 0.03
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 15.89,
+        "wer_ci": [
+          14.75,
+          17.19
+        ],
+        "cer": 5.75,
+        "cer_nospace": 6.08,
+        "wer_lenient": 13.52,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 15.89,
+        "ins": 2.78,
+        "del": 1.29,
+        "sub": 11.82,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 11.13,
+        "wer_ci": [
+          10.36,
+          11.95
+        ],
+        "cer": 4.71,
+        "cer_nospace": 4.96,
+        "wer_lenient": 10.59,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 11.03,
+        "ins": 1.7,
+        "del": 1.54,
+        "sub": 7.89,
+        "runaway": 0.1
+      },
+      "kathbath": {
+        "n": 1959,
+        "wer": 12.36,
+        "wer_ci": [
+          11.75,
+          13.06
+        ],
+        "cer": 3.26,
+        "cer_nospace": 3.27,
+        "wer_lenient": 10.6,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 12.36,
+        "ins": 1.6,
+        "del": 1.12,
+        "sub": 9.64,
+        "runaway": 0.0
+      },
+      "svq": {
+        "n": 2000,
+        "wer": 25.61,
+        "wer_ci": [
+          24.79,
+          26.5
+        ],
+        "cer": 9.56,
+        "cer_nospace": 10.12,
+        "wer_lenient": 21.06,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 25.6,
+        "ins": 4.52,
+        "del": 1.56,
+        "sub": 19.53,
+        "runaway": 0.01
+      },
+      "urduspeech_cs": {
+        "n": 1698,
+        "wer": 45.12,
+        "wer_ci": [
+          43.83,
+          46.4
+        ],
+        "cer": 36.99,
+        "cer_nospace": 43.23,
+        "wer_lenient": 44.7,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 45.06,
+        "ins": 2.94,
+        "del": 9.24,
+        "sub": 32.94,
+        "runaway": 0.06
+      },
+      "urduspeech_std": {
+        "n": 1979,
+        "wer": 23.07,
+        "wer_ci": [
+          22.12,
+          24.08
+        ],
+        "cer": 11.31,
+        "cer_nospace": 12.01,
+        "wer_lenient": 22.7,
+        "urdu_script_share": 99.6,
+        "wer_clamped": 23.01,
+        "ins": 2.32,
+        "del": 4.95,
+        "sub": 15.79,
+        "runaway": 0.06
+      }
+    }
+  },
+  "urdu-fast-fc110-long": {
+    "model": "export/fast/urdu-fast-fc110-long-Q8_0.gguf",
+    "decoding": "transcribe.cpp defaults (greedy + fallback, timestamps on)",
+    "mean_core": {
+      "wer": 18.2,
+      "wer_lenient": 17.21,
+      "cer": 9.28,
+      "cer_nospace": 10.03,
+      "runaway": 0.03,
+      "ins": 2.46
+    },
+    "mean_rights_clear_wer": 15.99,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 17.2,
+        "wer_ci": [
+          16.1,
+          18.3
+        ],
+        "cer": 10.27,
+        "cer_nospace": 11.27,
+        "wer_lenient": 16.49,
+        "urdu_script_share": 98.2,
+        "wer_clamped": 17.2,
+        "ins": 2.18,
+        "del": 4.08,
+        "sub": 10.94,
+        "runaway": 0.0
+      },
+      "cv23": {
+        "n": 5087,
+        "wer": 18.23,
+        "wer_ci": [
+          17.73,
+          18.74
+        ],
+        "cer": 6.66,
+        "cer_nospace": 6.87,
+        "wer_lenient": 16.89,
+        "urdu_script_share": 99.7,
+        "wer_clamped": 18.21,
+        "ins": 2.37,
+        "del": 2.24,
+        "sub": 13.63,
+        "runaway": 0.02
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 19.17,
+        "wer_ci": [
+          18.05,
+          20.33
+        ],
+        "cer": 7.27,
+        "cer_nospace": 7.78,
+        "wer_lenient": 17.29,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 19.17,
+        "ins": 2.48,
+        "del": 2.27,
+        "sub": 14.41,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 12.95,
+        "wer_ci": [
+          12.12,
+          13.9
+        ],
+        "cer": 6.42,
+        "cer_nospace": 6.86,
+        "wer_lenient": 12.42,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 12.81,
+        "ins": 2.04,
+        "del": 2.1,
+        "sub": 8.81,
+        "runaway": 0.14
+      },
+      "kathbath": {
+        "n": 1959,
+        "wer": 13.61,
+        "wer_ci": [
+          12.99,
+          14.31
+        ],
+        "cer": 4.18,
+        "cer_nospace": 4.36,
+        "wer_lenient": 11.81,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 13.61,
+        "ins": 1.93,
+        "del": 1.02,
+        "sub": 10.66,
+        "runaway": 0.0
+      },
+      "svq": {
+        "n": 2000,
+        "wer": 27.95,
+        "wer_ci": [
+          27.04,
+          28.91
+        ],
+        "cer": 11.69,
+        "cer_nospace": 12.35,
+        "wer_lenient": 23.4,
+        "urdu_script_share": 99.8,
+        "wer_clamped": 27.84,
+        "ins": 4.74,
+        "del": 2.42,
+        "sub": 20.8,
+        "runaway": 0.11
+      },
+      "urduspeech_cs": {
+        "n": 1698,
+        "wer": 24.55,
+        "wer_ci": [
+          23.76,
+          25.29
+        ],
+        "cer": 17.27,
+        "cer_nospace": 19.16,
+        "wer_lenient": 24.21,
+        "urdu_script_share": 68.5,
+        "wer_clamped": 24.52,
+        "ins": 3.38,
+        "del": 6.0,
+        "sub": 15.17,
+        "runaway": 0.03
+      },
+      "urduspeech_std": {
+        "n": 1979,
+        "wer": 21.7,
+        "wer_ci": [
+          20.85,
+          22.63
+        ],
+        "cer": 12.86,
+        "cer_nospace": 13.94,
+        "wer_lenient": 21.37,
+        "urdu_script_share": 97.8,
+        "wer_clamped": 21.65,
+        "ins": 2.85,
+        "del": 4.96,
+        "sub": 13.88,
+        "runaway": 0.05
+      }
+    }
+  },
+  "urdu-fast-gigaam": {
+    "model": "export/fast/urdu-fast-gigaam-Q8_0.gguf",
+    "decoding": "transcribe.cpp defaults (greedy + fallback, timestamps on)",
+    "mean_core": {
+      "wer": 16.07,
+      "wer_lenient": 14.98,
+      "cer": 7.25,
+      "cer_nospace": 7.83,
+      "runaway": 0.03,
+      "ins": 2.16
+    },
+    "mean_rights_clear_wer": 13.98,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 13.86,
+        "wer_ci": [
+          12.89,
+          14.88
+        ],
+        "cer": 7.41,
+        "cer_nospace": 8.05,
+        "wer_lenient": 13.12,
+        "urdu_script_share": 98.9,
+        "wer_clamped": 13.86,
+        "ins": 1.82,
+        "del": 2.97,
+        "sub": 9.07,
+        "runaway": 0.0
+      },
+      "cv23": {
+        "n": 5087,
+        "wer": 16.68,
+        "wer_ci": [
+          16.2,
+          17.17
+        ],
+        "cer": 5.12,
+        "cer_nospace": 5.17,
+        "wer_lenient": 15.26,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 16.66,
+        "ins": 2.06,
+        "del": 1.97,
+        "sub": 12.65,
+        "runaway": 0.02
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 15.96,
+        "wer_ci": [
+          14.87,
+          17.17
+        ],
+        "cer": 5.82,
+        "cer_nospace": 6.15,
+        "wer_lenient": 13.54,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 15.96,
+        "ins": 2.75,
+        "del": 1.34,
+        "sub": 11.87,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 11.21,
+        "wer_ci": [
+          10.39,
+          12.09
+        ],
+        "cer": 4.72,
+        "cer_nospace": 5.0,
+        "wer_lenient": 10.65,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 11.11,
+        "ins": 1.64,
+        "del": 1.55,
+        "sub": 8.02,
+        "runaway": 0.1
+      },
+      "kathbath": {
+        "n": 1959,
+        "wer": 12.08,
+        "wer_ci": [
+          11.49,
+          12.77
+        ],
+        "cer": 3.26,
+        "cer_nospace": 3.34,
+        "wer_lenient": 10.32,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 12.08,
+        "ins": 1.63,
+        "del": 0.84,
+        "sub": 9.61,
+        "runaway": 0.0
+      },
+      "svq": {
+        "n": 2000,
+        "wer": 25.97,
+        "wer_ci": [
+          25.09,
+          26.89
+        ],
+        "cer": 9.81,
+        "cer_nospace": 10.39,
+        "wer_lenient": 22.89,
+        "urdu_script_share": 99.9,
+        "wer_clamped": 25.9,
+        "ins": 4.06,
+        "del": 2.05,
+        "sub": 19.86,
+        "runaway": 0.07
+      },
+      "urduspeech_cs": {
+        "n": 1698,
+        "wer": 24.54,
+        "wer_ci": [
+          23.79,
+          25.29
+        ],
+        "cer": 14.6,
+        "cer_nospace": 16.43,
+        "wer_lenient": 24.18,
+        "urdu_script_share": 68.6,
+        "wer_clamped": 24.51,
+        "ins": 3.05,
+        "del": 4.21,
+        "sub": 17.28,
+        "runaway": 0.03
+      },
+      "urduspeech_std": {
+        "n": 1979,
+        "wer": 18.16,
+        "wer_ci": [
+          17.3,
+          19.07
+        ],
+        "cer": 9.83,
+        "cer_nospace": 10.67,
+        "wer_lenient": 17.82,
+        "urdu_script_share": 97.8,
+        "wer_clamped": 18.11,
+        "ins": 2.14,
+        "del": 3.95,
+        "sub": 12.07,
+        "runaway": 0.05
+      }
+    }
+  },
+  "urdu-turbo-v1-Q5_K_M.gguf": {
+    "model": "export/urdu-turbo-v1-Q5_K_M.gguf",
+    "decoding": "transcribe.cpp defaults (greedy + fallback, timestamps on)",
+    "mean_core": {
+      "wer": null,
+      "wer_lenient": null,
+      "cer": null,
+      "cer_nospace": null,
+      "runaway": null,
+      "ins": null
+    },
+    "mean_rights_clear_wer": null,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 12.24,
+        "wer_ci": [
+          11.39,
+          13.19
+        ],
+        "cer": 7.79,
+        "cer_nospace": 8.75,
+        "wer_lenient": 11.54,
+        "urdu_script_share": 97.4,
+        "wer_clamped": 12.24,
+        "ins": 2.09,
+        "del": 2.19,
+        "sub": 7.96,
+        "runaway": 0.0
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 14.67,
+        "wer_ci": [
+          13.59,
+          15.77
+        ],
+        "cer": 5.24,
+        "cer_nospace": 5.5,
+        "wer_lenient": 12.34,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 14.67,
+        "ins": 2.64,
+        "del": 1.19,
+        "sub": 10.84,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 9.99,
+        "wer_ci": [
+          9.23,
+          10.78
+        ],
+        "cer": 4.57,
+        "cer_nospace": 4.81,
+        "wer_lenient": 9.47,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 9.9,
+        "ins": 1.85,
+        "del": 1.36,
+        "sub": 6.79,
+        "runaway": 0.09
+      }
+    }
+  },
+  "urdu-turbo-v1-Q8_0.gguf": {
+    "model": "export/urdu-turbo-v1-Q8_0.gguf",
+    "decoding": "transcribe.cpp defaults (greedy + fallback, timestamps on)",
+    "mean_core": {
+      "wer": null,
+      "wer_lenient": null,
+      "cer": null,
+      "cer_nospace": null,
+      "runaway": null,
+      "ins": null
+    },
+    "mean_rights_clear_wer": null,
+    "sets": {
+      "csalt": {
+        "n": 464,
+        "wer": 12.19,
+        "wer_ci": [
+          11.31,
+          13.13
+        ],
+        "cer": 7.8,
+        "cer_nospace": 8.76,
+        "wer_lenient": 11.46,
+        "urdu_script_share": 97.3,
+        "wer_clamped": 12.19,
+        "ins": 2.17,
+        "del": 2.17,
+        "sub": 7.85,
+        "runaway": 0.0
+      },
+      "fleurs": {
+        "n": 299,
+        "wer": 14.73,
+        "wer_ci": [
+          13.73,
+          15.88
+        ],
+        "cer": 5.22,
+        "cer_nospace": 5.45,
+        "wer_lenient": 12.42,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 14.73,
+        "ins": 2.65,
+        "del": 1.25,
+        "sub": 10.83,
+        "runaway": 0.0
+      },
+      "indicvoices": {
+        "n": 1145,
+        "wer": 9.93,
+        "wer_ci": [
+          9.21,
+          10.71
+        ],
+        "cer": 4.54,
+        "cer_nospace": 4.79,
+        "wer_lenient": 9.4,
+        "urdu_script_share": 100.0,
+        "wer_clamped": 9.85,
+        "ins": 1.84,
+        "del": 1.27,
+        "sub": 6.82,
+        "runaway": 0.08
+      }
+    }
+  }
+}

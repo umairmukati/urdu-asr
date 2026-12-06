@@ -1,0 +1,18 @@
+torch>=2.4
+transformers>=5.0
+datasets>=4.0
+huggingface_hub>=0.30
+accelerate>=1.0
+jiwer>=3.0
+soundfile>=0.12
+librosa>=0.10
+scipy
+pyarrow
+safetensors
+tensorboard
+bitsandbytes; platform_system == "Linux"
+gguf
+cmake
+pytest
+requests
+rapidfuzz

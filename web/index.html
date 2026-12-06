@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urdu speech-to-text in your browser</title>
+<meta name="description" content="Open Urdu speech recognition models running entirely in your browser. Nothing is uploaded.">
+<style>
+  :root { --ink: #1d2433; --muted: #5b6475; --line: #d9dee8; --accent: #0b6e4f; --bg: #f7f8fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  .urdu-title { font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif; font-size: 1.5rem; direction: rtl; margin: 0 0 16px; color: var(--muted); }
+  p.lead { color: var(--muted); margin: 0 0 24px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+  label.model { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; cursor: pointer; }
+  label.model small { display: block; color: var(--muted); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+  button { font: inherit; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+  button.secondary { background: #fff; color: var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  button.recording { background: #b42318; border-color: #b42318; }
+  #status { color: var(--muted); min-height: 1.5em; margin-top: 12px; }
+  progress { width: 100%; height: 8px; margin-top: 8px; }
+  textarea { width: 100%; min-height: 160px; font: 1.35rem/2.1 "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Noto Naskh Arabic", serif; direction: rtl; padding: 12px; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+  .meta { color: var(--muted); font-size: .9rem; margin-top: 8px; }
+  footer { color: var(--muted); font-size: .9rem; }
+  footer a, .lead a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Urdu speech-to-text, in your browser</h1>
+  <div class="urdu-title">اردو بولیں، متن پائیں</div>
+  <p class="lead">Record or upload Urdu speech and get the text. The model runs on your own device:
+    no audio leaves this page. The same files run offline in the free dictation app
+    <a href="https://handy.computer">Handy</a>.</p>
+
+  <div class="card">
+    <strong>Model</strong> <span class="meta">(downloaded once, then kept by your browser)</span>
+    <label class="model"><input type="radio" name="model" value="fastconformer" checked>
+      <span>Urdu FastConformer, 135 MB <small>Fastest. About 3 times faster than real time in a browser on a desktop.</small></span></label>
+    <label class="model"><input type="radio" name="model" value="gigaam">
+      <span>Urdu GigaAM, 272 MB <small>More accurate, about as fast as you speak in a browser.</small></span></label>
+    <progress id="progress" value="0" max="1" hidden></progress>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <button id="record">● Record</button>
+      <button id="upload" class="secondary">Upload a file</button>
+      <input id="file" type="file" accept="audio/*,video/*" hidden>
+    </div>
+    <div id="status">Up to two minutes of audio.</div>
+    <textarea id="text" placeholder="متن یہاں آئے گا" readonly></textarea>
+    <div class="meta" id="timing"></div>
+    <div class="row"><button id="copy" class="secondary" disabled>Copy text</button></div>
+  </div>
+
+  <footer>
+    The most accurate of the three models, a fine-tuned Whisper (886 MB), is too large for a browser demo; use it in Handy.
+    Models: <a id="hf" href="https://huggingface.co/umairmukati">huggingface.co/umairmukati</a> ·
+    Code and benchmark: <a href="https://github.com/umairmukati/urdu-asr">github.com/umairmukati/urdu-asr</a> ·
+    Engine: <a href="https://github.com/handy-computer/transcribe.cpp">transcribe.cpp</a>, compiled to WebAssembly.
+  </footer>
+</main>
+<script>
+const ACCOUNT = "umairmukati";
+const MODELS = {
+  fastconformer: { repo: "urdu-fastconformer", file: "urdu-fastconformer-Q8_0.gguf" },
+  gigaam: { repo: "urdu-gigaam", file: "urdu-gigaam-Q8_0.gguf" },
+};
+const MAX_SECONDS = 120;
+// ?local=1 loads the files from ./models/ (for testing a change locally).
+const LOCAL = new URLSearchParams(location.search).has("local");
+const modelUrl = (k) => LOCAL ? `models/${MODELS[k].file}`
+  : `https://huggingface.co/${ACCOUNT}/${MODELS[k].repo}/resolve/main/${MODELS[k].file}`;
+
+const $ = (id) => document.getElementById(id);
+const worker = new Worker("worker.js");
+let busy = false, pending = null;
+
+function setStatus(t) { $("status").textContent = t; }
+function setBusy(b) { busy = b; $("record").disabled = b; $("upload").disabled = b; }
+
+worker.onmessage = (e) => {
+  const m = e.data;
+  if (m.type === "progress") {
+    $("progress").hidden = false;
+    $("progress").max = m.total || 1; $("progress").value = m.got;
+    setStatus(`Downloading the model: ${(m.got / 1e6).toFixed(0)}${m.total ? " of " + (m.total / 1e6).toFixed(0) : ""} MB (only the first time)`);
+  } else if (m.type === "status") {
+    setStatus(m.text);
+  } else if (m.type === "loaded") {
+    $("progress").hidden = true;
+    if (pending) { const pcm = pending; pending = null; setStatus("Transcribing…"); worker.postMessage({ type: "run", pcm }, [pcm.buffer]); }
+  } else if (m.type === "result") {
+    $("text").value = m.text.trim();
+    $("copy").disabled = !m.text.trim();
+    $("timing").textContent = `${m.seconds.toFixed(1)} s of audio transcribed in ${m.took.toFixed(1)} s on this device.`;
+    setStatus(m.text.trim() ? "Done." : "No speech recognised.");
+    setBusy(false);
+  } else if (m.type === "error") {
+    setStatus("Error: " + m.text);
+    $("progress").hidden = true;
+    setBusy(false);
+  }
+};
+
+async function toPcm16k(arrayBuffer) {
+  // An offline context decodes without the autoplay rules that apply to a live AudioContext.
+  const decoded = await new OfflineAudioContext(1, 1, 16000).decodeAudioData(arrayBuffer);
+  const seconds = Math.min(decoded.duration, MAX_SECONDS);
+  const off = new OfflineAudioContext(1, Math.ceil(seconds * 16000), 16000);
+  const src = off.createBufferSource();
+  src.buffer = decoded; src.connect(off.destination); src.start();
+  const out = await off.startRendering();
+  return out.getChannelData(0).slice();
+}
+
+async function transcribe(arrayBuffer) {
+  setBusy(true);
+  $("text").value = ""; $("timing").textContent = ""; $("copy").disabled = true;
+  try {
+    setStatus("Reading the audio…");
+    pending = await toPcm16k(arrayBuffer);
+    const key = document.querySelector('input[name="model"]:checked').value;
+    setStatus("Preparing the model…");
+    worker.postMessage({ type: "load", url: modelUrl(key) });
+  } catch (err) {
+    setStatus("Could not read this audio: " + err.message);
+    setBusy(false);
+  }
+}
+
+$("upload").onclick = () => $("file").click();
+$("file").onchange = async () => { const f = $("file").files[0]; if (f) transcribe(await f.arrayBuffer()); $("file").value = ""; };
+
+let recorder = null, chunks = [], stopTimer = null;
+$("record").onclick = async () => {
+  if (recorder) { recorder.stop(); return; }
+  if (busy) return;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recorder = new MediaRecorder(stream);
+    chunks = [];
+    recorder.ondataavailable = (e) => chunks.push(e.data);
+    recorder.onstop = async () => {
+      clearTimeout(stopTimer);
+      stream.getTracks().forEach((t) => t.stop());
+      recorder = null;
+      $("record").textContent = "● Record"; $("record").classList.remove("recording");
+      transcribe(await new Blob(chunks).arrayBuffer());
+    };
+    recorder.start();
+    stopTimer = setTimeout(() => recorder && recorder.stop(), MAX_SECONDS * 1000);
+    $("record").textContent = "■ Stop"; $("record").classList.add("recording");
+    $("upload").disabled = true;
+    setStatus("Recording… speak Urdu, then press Stop.");
+  } catch (err) {
+    setStatus("No microphone access: " + err.message);
+  }
+};
+$("copy").onclick = () => navigator.clipboard.writeText($("text").value);
+</script>
+</body>
+</html>
