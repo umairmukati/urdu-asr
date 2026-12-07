@@ -16,6 +16,7 @@ datasets:
 - ai4bharat/Kathbath
 - google/fleurs
 base_model: openai/whisper-large-v3-turbo
+base_model_relation: finetune
 thumbnail: https://huggingface.co/umairmukati/urdu-whisper-turbo/resolve/main/logo.png
 ---
 
@@ -108,7 +109,7 @@ The folder `rights-clear/` holds the same model trained without UrduSpeech, on 6
 
 `urdu-whisper-turbo-Q8_0.gguf` (8-bit) is the file for Handy and transcribe.cpp; `-Q5_K_M` is smaller and slightly less accurate, and the `ggml-*.bin` files are for whisper.cpp.
 
-Transformers weights (safetensors), for running in Python or training further: the files at the top level, and the rights-clear variant in `rights-clear/`.
+Transformers weights (safetensors, float16), for running in Python or training further: the files at the top level, and the rights-clear variant in `rights-clear/`.
 
 ```python
 from transformers import pipeline
