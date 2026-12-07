@@ -103,6 +103,12 @@ The folder `rights-clear/` holds the same model trained without UrduSpeech, on 5
 - Numbers, names and rare words are the most common errors.
 - Urdu only, and no reliable punctuation.
 
+## Files
+
+`urdu-fastconformer-Q8_0.gguf` (8-bit) is the file for Handy and transcribe.cpp.
+
+NeMo model for further training, in `nemo/` (and `rights-clear/nemo/`). It loads with `nemo.collections.asr.models.ASRModel.restore_from(path)` (NeMo 2.8) and converts to GGUF with `scripts/fast/export_nemo.py` of the project repository.
+
 ## Licence
 
 CC BY 4.0, because the starting weights are NVIDIA's `parakeet-tdt_ctc-110m` under that licence. Credit NVIDIA and this project when you pass it on.

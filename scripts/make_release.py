@@ -28,6 +28,8 @@ SET_NAMES = {"fleurs": "FLEURS", "cv23": "Common Voice 23", "kathbath": "Kathbat
              "svq": "SVQ (noisy)", "csalt": "CSaLT (conversational)", "urduspeech_std": "UrduSpeech (broadcast)",
              "urduspeech_cs": "UrduSpeech (code-switched)"}
 OPENAI = "openai__gpt-transcribe"
+HF_FILES = ["config.json", "generation_config.json", "model.safetensors", "processor_config.json",
+            "tokenizer_config.json", "tokenizer.json"]
 DEMO = "https://umairmukati.github.io/urdu-asr/"
 REFERENCES = [("urdu-asr__whisper-large-v3-ur", "Best other public Urdu model (`urdu-asr/whisper-large-v3-ur`)"),
               ("openai__whisper-large-v3-turbo", "Whisper large-v3-turbo as published")]
@@ -44,6 +46,14 @@ MODELS = {
               ("export/ggml-urdu-turbo-v2-last-q8_0.bin", "ggml-urdu-whisper-turbo-q8_0.bin"),
               ("export/ggml-urdu-turbo-v2-last-q5_0.bin", "ggml-urdu-whisper-turbo-q5_0.bin")],
         clear_files=[("export/{stem}.gguf", "rights-clear/urdu-whisper-turbo-rights-clear-Q8_0.gguf")],
+        weights=[(f"runs/turbo-ur-v2/best/{f}", f) for f in HF_FILES]
+                + [(f"runs/turbo-ur-clean-en/blend50/{f}", f"rights-clear/{f}") for f in HF_FILES],
+        weights_note=("Transformers weights (safetensors), for running in Python or training further: the files at "
+                      "the top level, and the rights-clear variant in `rights-clear/`.\n\n"
+                      "```python\nfrom transformers import pipeline\n"
+                      "asr = pipeline(\"automatic-speech-recognition\", model=\"umairmukati/urdu-whisper-turbo\")\n"
+                      "print(asr(\"clip.wav\", generate_kwargs={\"language\": \"urdu\", \"task\": \"transcribe\"})[\"text\"])\n"
+                      "```"),
         hours="762 hours of Urdu speech", clear_hours="661 hours",
         noise="Background noise from MUSAN (CC BY 4.0) and DEMAND (CC BY-SA 3.0) was mixed into part of the training audio.",
     ),
@@ -57,6 +67,13 @@ MODELS = {
              "without punctuation.",
         main=[("export/fast/urdu-fast-gigaam-Q8_0.gguf", "urdu-gigaam-Q8_0.gguf")],
         clear_files=[("export/fast/{stem}.gguf", "rights-clear/urdu-gigaam-rights-clear-Q8_0.gguf")],
+        weights=[("runs/fast/search/weekend/full-gigaam/best.ckpt", "checkpoint/urdu-gigaam.ckpt"),
+                 ("runs/fast/search/weekend/full-gigaam/vocab.json", "checkpoint/vocab.json"),
+                 ("runs/fast/search/clean/full-gigaam/best.ckpt", "rights-clear/checkpoint/urdu-gigaam-rights-clear.ckpt"),
+                 ("runs/fast/search/clean/full-gigaam/vocab.json", "rights-clear/checkpoint/vocab.json")],
+        weights_note=("PyTorch checkpoint for further training, in `checkpoint/` (and `rights-clear/checkpoint/`). It "
+                      "loads with `gigaam.load_model(path)` of the `gigaam` package at commit 7447938 and converts "
+                      "to GGUF with `scripts/fast/export_gigaam.py` of the project repository."),
         hours="641 hours of distinct Urdu speech (757 hours after re-weighting the corpora)", clear_hours="544 hours", noise=None,
     ),
     "urdu-fastconformer": dict(
@@ -67,6 +84,12 @@ MODELS = {
              "time on a desktop CPU.",
         main=[("export/fast/urdu-fast-fc110-long-Q8_0.gguf", "urdu-fastconformer-Q8_0.gguf")],
         clear_files=[("export/fast/{stem}.gguf", "rights-clear/urdu-fastconformer-rights-clear-Q8_0.gguf")],
+        weights=[("runs/fast/search/weekend/finish-urdu-fast-fc110/best.nemo", "nemo/urdu-fastconformer.nemo"),
+                 ("runs/fast/search/clean/finish-urdu-fast-clean-fc110/best.nemo",
+                  "rights-clear/nemo/urdu-fastconformer-rights-clear.nemo")],
+        weights_note=("NeMo model for further training, in `nemo/` (and `rights-clear/nemo/`). It loads with "
+                      "`nemo.collections.asr.models.ASRModel.restore_from(path)` (NeMo 2.8) and converts to GGUF "
+                      "with `scripts/fast/export_nemo.py` of the project repository."),
         hours="641 hours of distinct Urdu speech (757 hours after re-weighting the corpora)", clear_hours="544 hours", noise=None,
     ),
 }
@@ -145,7 +168,7 @@ def card(repo: str, m: dict, results: dict, files: dict, account: str, github: s
         return lines
 
     m4 = mean(results, name, CLEAR[:4])
-    md = ["---", "language:", "- ur", f"license: {m['licence']}", "library_name: transcribe.cpp",
+    md = ["---", "language:", "- ur", f"license: {m['licence']}", f"library_name: {'transformers' if repo == 'urdu-whisper-turbo' else 'transcribe.cpp'}",
           "pipeline_tag: automatic-speech-recognition", "tags:", "- urdu", "- speech-recognition", "- gguf", "- handy",
           "- whisper.cpp" if repo == "urdu-whisper-turbo" else "- ctc" if repo == "urdu-gigaam" else "- parakeet",
           "datasets:", "- ai4bharat/IndicVoices", "- ASLP-lab/UrduSpeech", "- ai4bharat/Kathbath", "- google/fleurs",
@@ -227,6 +250,10 @@ def card(repo: str, m: dict, results: dict, files: dict, account: str, github: s
                   "thirds produced text that Handy's engine kept. Stop the recording when you stop speaking.")
     else:
         md.append("- Urdu only, and no reliable punctuation.")
+    md += ["", "## Files", "",
+           f"`{m['main'][0][1]}` (8-bit) is the file for Handy and transcribe.cpp"
+           + ("; `-Q5_K_M` is smaller and slightly less accurate, and the `ggml-*.bin` files are for whisper.cpp."
+              if repo == "urdu-whisper-turbo" else "."), "", m["weights_note"]]
     md += ["", "## Licence", ""]
     if m["licence"] == "mit":
         md.append("MIT. The corpora above are credited as their licences ask.")
@@ -265,7 +292,7 @@ def main() -> None:
         clear = next((c for c in m["clear"] if c in results), None)
         stem = (files.get(clear) or clear + "-Q8_0") if clear else None
         plan[repo] = [*m["main"], *[(src.format(stem=stem), dst) for src, dst in (m["clear_files"] if clear else [])],
-                      ("assets/logo.png", "logo.png")]
+                      *m["weights"], ("assets/logo.png", "logo.png")]
         print(f"{args.out}/{repo}/README.md  <- {m['system']}" + (f", rights-clear: {clear}" if clear else ""))
         if args.files:
             for src, dst in plan[repo]:

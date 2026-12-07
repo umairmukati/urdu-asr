@@ -2,7 +2,7 @@
 language:
 - ur
 license: cc-by-sa-4.0
-library_name: transcribe.cpp
+library_name: transformers
 pipeline_tag: automatic-speech-recognition
 tags:
 - urdu
@@ -103,6 +103,18 @@ The folder `rights-clear/` holds the same model trained without UrduSpeech, on 6
 - Most of the training speech is read or prompted, and most of its speakers are from India. Pakistani conversational speech is harder for it; CSaLT in the second table is the honest measure.
 - Numbers, names and rare words are the most common errors.
 - On silence or background noise it can still write text: of 2,200 speech-free test clips, two thirds produced text that Handy's engine kept. Stop the recording when you stop speaking.
+
+## Files
+
+`urdu-whisper-turbo-Q8_0.gguf` (8-bit) is the file for Handy and transcribe.cpp; `-Q5_K_M` is smaller and slightly less accurate, and the `ggml-*.bin` files are for whisper.cpp.
+
+Transformers weights (safetensors), for running in Python or training further: the files at the top level, and the rights-clear variant in `rights-clear/`.
+
+```python
+from transformers import pipeline
+asr = pipeline("automatic-speech-recognition", model="umairmukati/urdu-whisper-turbo")
+print(asr("clip.wav", generate_kwargs={"language": "urdu", "task": "transcribe"})["text"])
+```
 
 ## Licence
 

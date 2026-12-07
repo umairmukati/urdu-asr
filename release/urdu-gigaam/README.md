@@ -103,6 +103,12 @@ The folder `rights-clear/` holds the same model trained without UrduSpeech, on 5
 - Numbers, names and rare words are the most common errors.
 - Urdu only, and no reliable punctuation.
 
+## Files
+
+`urdu-gigaam-Q8_0.gguf` (8-bit) is the file for Handy and transcribe.cpp.
+
+PyTorch checkpoint for further training, in `checkpoint/` (and `rights-clear/checkpoint/`). It loads with `gigaam.load_model(path)` of the `gigaam` package at commit 7447938 and converts to GGUF with `scripts/fast/export_gigaam.py` of the project repository.
+
 ## Licence
 
 MIT. The corpora above are credited as their licences ask.
