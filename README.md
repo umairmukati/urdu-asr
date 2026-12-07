@@ -59,11 +59,10 @@ Handy; it appears under "Custom Models".
 - **Fast models:** an unattended search over five candidates from three model families on one
   16 GB GPU, timed in Handy's engine rather than in PyTorch; GigaAM (220M parameters) and Parakeet
   FastConformer (114M) won. They train on 641 hours of distinct audio from the same list (757 hours
-  after re-weighting the corpora). Design,
-  decision rules and results: [docs/FAST_MODEL_DESIGN.md](docs/FAST_MODEL_DESIGN.md).
+  after re-weighting the corpora). Design, decision rules and results:
+  [docs/FAST_MODEL_DESIGN.md](docs/FAST_MODEL_DESIGN.md).
 - **Benchmark:** eight test sets frozen before any model was trained, one text normaliser and one
   decoding protocol for every system: [docs/BENCHMARK.md](docs/BENCHMARK.md).
-- **Background research:** [docs/RESEARCH.md](docs/RESEARCH.md).
 - **Every command that produced the released files:** [docs/REPRODUCE.md](docs/REPRODUCE.md).
 
 ## Not done yet
@@ -72,7 +71,7 @@ Experiments that were designed but not run, each expected to help a little: a sh
 after fine-tuning that scores sampled transcripts by WER (against inserted words); a temporary CTC
 head on a middle encoder layer during training; adapting the encoder on unlabelled Pakistani Urdu
 audio first; synthetic Urdu-English code-switched speech; the fast models trained on labels from the
-accurate one; a long-recording fine-tune for GigaAM. Details in the design notes.
+accurate one; a long-recording fine-tune for GigaAM.
 
 ## Repository layout
 
@@ -110,11 +109,18 @@ Code: MIT ([LICENSE](LICENSE)). Models: as in the table above. The Whisper model
 because part of its training audio was mixed with noise from DEMAND (CC BY-SA 3.0); the
 FastConformer is CC BY 4.0 because its starting weights, NVIDIA's `parakeet-tdt_ctc-110m`, are.
 
-Training data: IndicVoices (CC BY 4.0, AI4Bharat), UrduSpeech (labelled CC BY 4.0 by its
-authors; television and YouTube audio), Kathbath (AI4Bharat; CC0 in its card's text, CC BY 4.0 in
-its licence tag), Common Voice (CC0, Mozilla), FLEURS (CC BY 4.0, Google), noise from MUSAN
-(CC BY 4.0) and DEMAND (CC BY-SA 3.0). Starting weights: Whisper large-v3-turbo (MIT, OpenAI),
-GigaAM (MIT, SaluteDevices), Parakeet TDT-CTC 110M (CC BY 4.0, NVIDIA). Engine: transcribe.cpp and
-whisper.cpp.
+Training data (hours in the accurate model's list):
+
+| Corpus | Hours | Speech | Licence |
+|---|---|---|---|
+| IndicVoices (AI4Bharat) | 511 | spontaneous and read, Indian speakers | CC BY 4.0 |
+| UrduSpeech | 101 | Pakistani television and YouTube, often code-switched; machine-made labels | CC BY 4.0 as labelled by its authors |
+| Kathbath (AI4Bharat) | 74 | read, Indian speakers | CC0 in its card's text, CC BY 4.0 in its tag |
+| Common Voice 23 (Mozilla) | 69 | read, volunteers | CC0 |
+| FLEURS (Google) | 7 | read | CC BY 4.0 |
+
+Noise for augmentation: MUSAN (CC BY 4.0) and DEMAND (CC BY-SA 3.0), Whisper model only. Starting
+weights: Whisper large-v3-turbo (MIT, OpenAI), GigaAM (MIT, SaluteDevices), Parakeet TDT-CTC 110M
+(CC BY 4.0, NVIDIA). Engine: transcribe.cpp and whisper.cpp.
 
 If you hold rights to any of the training data and object to its use, please open an issue.

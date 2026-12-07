@@ -12,7 +12,7 @@
 Every command writes ``data/raw/<name>/manifest.jsonl`` (raw transcripts; ``prepare_data.py --manifest``
 cleans and splits them). Audio is streamed and re-encoded on the fly (32 kbps Opus, ~14 MB per hour)
 because the originals do not fit on a normal disk: IndicVoices alone is 135 GB of 44.1 kHz WAV.
-Sources, licences, overlaps and known defects of each corpus are documented in docs/RESEARCH.md.
+The corpora and their licences are listed in README.md; the test sets in docs/BENCHMARK.md.
 """
 from __future__ import annotations
 
@@ -384,7 +384,7 @@ def _parquet_rows(repo: str, pattern: str):
 
 
 def fetch_evalsets(out: Path, jobs: int) -> None:
-    """Held-out test sets that are never trained on (see docs/RESEARCH.md for what each one measures)."""
+    """Held-out test sets that are never trained on (see docs/BENCHMARK.md for what each one measures)."""
     specs = [
         # name, repo, file pattern, text column, licence
         ("urduspeech_std", "meetkai/urdu-asr-eval", r"urduspeech_std/test-.*\.parquet", "transcription", "CC-BY-4.0"),
