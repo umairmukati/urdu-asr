@@ -16,7 +16,10 @@ datasets:
 - ai4bharat/Kathbath
 - google/fleurs
 base_model: nvidia/parakeet-tdt_ctc-110m
+thumbnail: https://huggingface.co/umairmukati/urdu-fastconformer/resolve/main/logo.png
 ---
+
+<p align="center"><img src="logo.png" alt="" width="140"></p>
 
 # Urdu FastConformer
 

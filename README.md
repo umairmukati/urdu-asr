@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" alt="" width="140"></p>
+
 # Urdu speech-to-text that runs on your own computer
 
 Three open Urdu speech recognition models, the frozen benchmark they were evaluated on, and the
@@ -78,6 +80,7 @@ accurate one; a long-recording fine-tune for GigaAM.
 | `benchmark/` | The frozen benchmark definition (`urdu-v1.json`) and the generated results tables |
 | `release/` | Model cards, generated from the results by `scripts/make_release.py` |
 | `web/` | The browser demo: Handy's engine compiled to WebAssembly |
+| `assets/` | The project logo |
 | `docs/` | Model descriptions, benchmark protocol, reproduction guide |
 | `tests/` | Unit tests and an end-to-end CPU test with a tiny model |
 

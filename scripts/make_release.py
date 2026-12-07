@@ -149,7 +149,9 @@ def card(repo: str, m: dict, results: dict, files: dict, account: str, github: s
           "pipeline_tag: automatic-speech-recognition", "tags:", "- urdu", "- speech-recognition", "- gguf", "- handy",
           "- whisper.cpp" if repo == "urdu-whisper-turbo" else "- ctc" if repo == "urdu-gigaam" else "- parakeet",
           "datasets:", "- ai4bharat/IndicVoices", "- ASLP-lab/UrduSpeech", "- ai4bharat/Kathbath", "- google/fleurs",
-          f"base_model: {m['base_id']}", "---", "",
+          f"base_model: {m['base_id']}", f"thumbnail: https://huggingface.co/{account}/{repo}/resolve/main/logo.png",
+          "---", "",
+          '<p align="center"><img src="logo.png" alt="" width="140"></p>', "",
           f"# {m['title']}", "", m["what"], "",
           f"- **Word error rate:** {fmt(m4)} % on average over four public Urdu test sets (tables below)",
           f"- **Speed:** {fmt(sp.get('short'), 0 if (sp.get('short') or 0) >= 20 else 1)} seconds of audio per second "
@@ -262,7 +264,8 @@ def main() -> None:
         (folder / "README.md").write_text(card(repo, m, results, files, args.account, args.github), encoding="utf-8")
         clear = next((c for c in m["clear"] if c in results), None)
         stem = (files.get(clear) or clear + "-Q8_0") if clear else None
-        plan[repo] = [*m["main"], *[(src.format(stem=stem), dst) for src, dst in (m["clear_files"] if clear else [])]]
+        plan[repo] = [*m["main"], *[(src.format(stem=stem), dst) for src, dst in (m["clear_files"] if clear else [])],
+                      ("assets/logo.png", "logo.png")]
         print(f"{args.out}/{repo}/README.md  <- {m['system']}" + (f", rights-clear: {clear}" if clear else ""))
         if args.files:
             for src, dst in plan[repo]:

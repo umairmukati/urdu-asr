@@ -16,7 +16,10 @@ datasets:
 - ai4bharat/Kathbath
 - google/fleurs
 base_model: openai/whisper-large-v3-turbo
+thumbnail: https://huggingface.co/umairmukati/urdu-whisper-turbo/resolve/main/logo.png
 ---
+
+<p align="center"><img src="logo.png" alt="" width="140"></p>
 
 # Urdu Whisper turbo
 
