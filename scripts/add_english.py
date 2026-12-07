@@ -8,7 +8,7 @@ The English rows are the train split of FLEURS en_us (CC-BY-4.0, 7.5 h), written
 and the source ``fleurs_en``; the trainer packs each source by itself and gives English windows the
 English language token. Sentences that also occur in the English probe (FLEURS en_us test) or in
 the en_us validation split are left out. Without any English, a Whisper model fine-tuned on Urdu
-alone went from 4.9 to 21.9 % WER on English (docs/ACCURATE_MODEL_DESIGN.md, section 9).
+alone went from 4.9 to 21.9 % WER on English.
 """
 from __future__ import annotations
 

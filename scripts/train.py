@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Full fine-tuning of Whisper on Urdu.
 
-Full fine-tuning (not LoRA, not a frozen encoder) is used on purpose; see docs/ACCURATE_MODEL_DESIGN.md for the
-evidence. Training windows are packed to 30 s and half of them carry timestamp tokens
+Full fine-tuning (not LoRA, not a frozen encoder) is used on purpose: it beat adapters and frozen
+layers in every published comparison at this scale. Training windows are packed to 30 s and half of
+them carry timestamp tokens
 (``urdu_asr/packing.py``) so the result still works as a long-form whisper.cpp model.
 
   # turbo: the model that ships to Handy (fast on laptops)

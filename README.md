@@ -53,17 +53,12 @@ Handy; it appears under "Custom Models".
 
 ## How the models were made
 
-- **Accurate model:** Whisper large-v3-turbo, fully fine-tuned on 762 hours of Urdu in 30-second
-  windows with timestamps, recorded noise, a label filter and a heavier end-of-text token, so it
-  works on long recordings in Handy. Design and evidence: [docs/ACCURATE_MODEL_DESIGN.md](docs/ACCURATE_MODEL_DESIGN.md).
-- **Fast models:** an unattended search over five candidates from three model families on one
-  16 GB GPU, timed in Handy's engine rather than in PyTorch; GigaAM (220M parameters) and Parakeet
-  FastConformer (114M) won. They train on 641 hours of distinct audio from the same list (757 hours
-  after re-weighting the corpora). Design, decision rules and results:
-  [docs/FAST_MODEL_DESIGN.md](docs/FAST_MODEL_DESIGN.md).
-- **Benchmark:** eight test sets frozen before any model was trained, one text normaliser and one
-  decoding protocol for every system: [docs/BENCHMARK.md](docs/BENCHMARK.md).
-- **Every command that produced the released files:** [docs/REPRODUCE.md](docs/REPRODUCE.md).
+The Whisper model is a full fine-tune on 762 hours of Urdu in 30-second windows with timestamps,
+so it handles long recordings in Handy; the two fast models were chosen by an automated search over
+several architectures, compared as exported files in Handy's engine. A short description of each
+model, its training and its limits: [docs/MODELS.md](docs/MODELS.md). The benchmark:
+[docs/BENCHMARK.md](docs/BENCHMARK.md). Every command behind the released files:
+[docs/REPRODUCE.md](docs/REPRODUCE.md).
 
 ## Not done yet
 
@@ -83,7 +78,7 @@ accurate one; a long-recording fine-tune for GigaAM.
 | `benchmark/` | The frozen benchmark definition (`urdu-v1.json`) and the generated results tables |
 | `release/` | Model cards, generated from the results by `scripts/make_release.py` |
 | `web/` | The browser demo: Handy's engine compiled to WebAssembly |
-| `docs/` | Design notes, benchmark protocol, background research, reproduction guide |
+| `docs/` | Model descriptions, benchmark protocol, reproduction guide |
 | `tests/` | Unit tests and an end-to-end CPU test with a tiny model |
 
 ## Your own recordings

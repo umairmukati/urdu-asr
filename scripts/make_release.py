@@ -240,7 +240,7 @@ def card(repo: str, m: dict, results: dict, files: dict, account: str, github: s
     md += ["", "If you hold rights to any of the training data and object to its use here, please open an issue at "
            f"{github}/issues; it will be answered."]
     md += ["", "## How it was made", "",
-           f"Code, the frozen benchmark, the scoring code, all scores and the design notes: {github}", "",
+           f"Code, the frozen benchmark, all scores and a short description of each model: {github}", "",
            "The other two models: " + ", ".join(f"[{r}](https://huggingface.co/{account}/{r})" for r in MODELS if r != repo)
            + f". Try the two fast ones in your browser, nothing is uploaded: [demo]({DEMO}).", ""]
     return "\n".join(md)

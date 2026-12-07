@@ -55,8 +55,8 @@ speakers and its sentences are removed from training (`urdu_asr.data.exclude_ben
 ## 3. Accurate model: Whisper large-v3-turbo (`urdu-whisper-turbo`)
 
 Run 1 trains on the plain training list; its transcripts then decide which of the unvalidated
-Common Voice clips and doubtful UrduSpeech segments go into run 2. The design and the evidence for
-each setting are in [ACCURATE_MODEL_DESIGN.md](ACCURATE_MODEL_DESIGN.md).
+Common Voice clips and doubtful UrduSpeech segments go into run 2, the released model
+([MODELS.md](MODELS.md)).
 
 ```bash
 # run 1 (12 h)
@@ -88,10 +88,9 @@ bash scripts/export_for_handy.sh runs/turbo-ur-v2/checkpoint-11829 export urdu-t
 
 ## 4. Fast models: GigaAM and FastConformer (`urdu-gigaam`, `urdu-fastconformer`)
 
-One unattended script screens five architectures on the same 150-hour subset, trains the two
-finalists on all data, tries removing encoder layers, fine-tunes on joined recordings where long
-audio is clearly worse, and tests once on the frozen benchmark. Decision rules and results:
-[FAST_MODEL_DESIGN.md](FAST_MODEL_DESIGN.md).
+One unattended script picks the architectures on a 150-hour subset, trains them on all data,
+fine-tunes on joined recordings where long audio is clearly worse, and tests once on the frozen
+benchmark ([MODELS.md](MODELS.md)).
 
 ```bash
 python scripts/fast/prepare_nemo.py --manifest data/manifests_v2/train_filtered.jsonl \

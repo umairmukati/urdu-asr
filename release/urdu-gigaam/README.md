@@ -108,6 +108,6 @@ If you hold rights to any of the training data and object to its use here, pleas
 
 ## How it was made
 
-Code, the frozen benchmark, the scoring code, all scores and the design notes: https://github.com/umairmukati/urdu-asr
+Code, the frozen benchmark, all scores and a short description of each model: https://github.com/umairmukati/urdu-asr
 
 The other two models: [urdu-whisper-turbo](https://huggingface.co/umairmukati/urdu-whisper-turbo), [urdu-fastconformer](https://huggingface.co/umairmukati/urdu-fastconformer). Try the two fast ones in your browser, nothing is uploaded: [demo](https://umairmukati.github.io/urdu-asr/).

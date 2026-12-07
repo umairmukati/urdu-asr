@@ -3,7 +3,7 @@
 
   python scripts/fetch_corpora.py probes
   python scripts/probes.py run --model openai/whisper-large-v3-turbo
-  python scripts/probes.py run --model runs/turbo-ur-v1/best --name ours-turbo-v1
+  python scripts/probes.py run --model runs/turbo-ur-v2/best --name ours-turbo-v2
   python scripts/probes.py table
 
 They are not part of ``urdu-v1`` (which is frozen) and never enter its mean.

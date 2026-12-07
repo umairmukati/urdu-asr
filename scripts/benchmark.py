@@ -289,15 +289,12 @@ def cmd_table(args) -> None:
     stem_of, long_wer, speeds = side_results(args, ranked)
     md += ["### Summary: short clips, long recordings, CPU speed", "",
            "Mean WER % of the core sets (from the tables below), the same mean over the four core sets with a "
-           f"clear licence ({', '.join(RIGHTS_CLEAR)}; a model trained without UrduSpeech is tested on these "
-           "only), WER % on recordings of several minutes "
-           "transcribed by Handy's engine (`data/longform`), and seconds of audio transcribed per second on this "
-           "project's desktop CPU with 8 threads (100 clips; 10 long recordings). Long-recording WER and speed "
-           "belong to the GGUF file named in the last column; a dash means not measured. Rows marked 'speed only' "
-           "have no benchmark run of their own: NVIDIA's English Parakeet models (`parakeet-unified-en-0.6b` is "
-           "the speed target for the fast Urdu model) and other quantisations of our files. Commercial services "
-           "have a price in place of a speed (published price on the day of the run, for clips of six seconds); "
-           "their long-recording WER is the service's own answer to the whole recording.", "",
+           f"clear licence ({', '.join(RIGHTS_CLEAR)}), WER % on recordings of about 100 seconds transcribed by "
+           "Handy's engine (`data/longform`), and seconds of audio transcribed per second on an AMD Ryzen 9 9950X3D "
+           "with 8 threads (100 clips; 10 long recordings). Long-recording WER and speed belong to the GGUF file "
+           "named in the last column; a dash means not measured. `parakeet-unified-en-0.6b` (speed only) is the "
+           "English model the fast Urdu models were to match in speed. OpenAI's service has a price in place of a "
+           "speed (published price on the day of the run, for clips of six seconds).", "",
            "| system | mean of core sets | mean of rights-clear core sets | fleurs_long | csalt_long | speed, clips "
            "| speed, long | price, $ per hour of audio | file |", "|---|---|---|---|---|---|---|---|---|"]
 

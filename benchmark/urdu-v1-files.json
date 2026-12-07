@@ -1,8 +1,5 @@
 {
   "ours-turbo-v2": "urdu-turbo-v2-last-Q8_0",
-  "ours-turbo-v1": "urdu-turbo-v1-Q8_0",
   "openai__whisper-large-v3-turbo": "stock-turbo-Q8_0",
-  "ours-turbo-clean": "urdu-turbo-clean-Q8_0",
-  "ours-turbo-clean-en": "urdu-turbo-clean-en-Q8_0",
   "ours-turbo-rights-clear": "urdu-whisper-turbo-rights-clear-Q8_0"
 }

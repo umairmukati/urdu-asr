@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unattended search for the fast Urdu model. Design and decision rules: docs/FAST_MODEL_DESIGN.md.
+"""Unattended search for the fast Urdu models (docs/MODELS.md, docs/REPRODUCE.md).
 
   python scripts/fast/search.py --plan weekend            # the full search (planned for up to 58 h; took 33.5 h)
   python scripts/fast/search.py --plan smoke              # the whole path in about an hour
@@ -235,7 +235,7 @@ PLANS = {
 
 
 # The two finalists once more, on the training data whose licences are clear: UrduSpeech (broadcast
-# and YouTube audio, docs/FAST_MODEL_DESIGN.md "Rights-clear models") is left out of the training
+# and YouTube audio, docs/MODELS.md "Rights-clear variants") is left out of the training
 # data and of the vocabulary, the models start again from the public checkpoints, and the test uses
 # only the benchmark sets with a clear licence. Same recipe as the weekend otherwise; layers are
 # cut down to the count the weekend model ended with, by the same rule.

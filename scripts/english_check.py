@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """English WER of a Whisper checkpoint on speech from outside its training corpora.
 
-  python scripts/english_check.py --model runs/turbo-ur-clean/best --name ours-turbo-clean
+  python scripts/english_check.py --model runs/turbo-ur-clean-en/blend50 --name ours-turbo-rights-clear
 
 The English probe of scripts/probes.py is FLEURS en_us test. Once FLEURS en_us train is in the
 training list (scripts/add_english.py) that probe is the same kind of recording as the training

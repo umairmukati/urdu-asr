@@ -41,8 +41,7 @@ Eight sets, 23.5 hours, 14,631 utterances, pinned by checksum in `benchmark/urdu
 **The headline is the mean WER over the seven core sets**, each set weighing the same, so the 5,087
 Common Voice clips do not drown the 464 conversational ones. The results also give the **mean over
 the four core sets with a clear licence** (FLEURS, Common Voice, Kathbath, IndicVoices): some
-systems are run on those only (OpenAI's service, and our rights-clear variants at first), so it is
-the one mean every system has, and the README and model cards lead with it.
+systems are run on those only (OpenAI's service), so it is the one mean every system has, and the README and model cards lead with it.
 
 Long recordings sit beside the table: `scripts/make_longform.py` joins test clips of one speaker
 into recordings of 80 to 120 s (`fleurs_long`, 31; `csalt_long`, 48), transcribed in Handy's
@@ -94,9 +93,7 @@ benchmark itself changes only by a new version (`urdu-v2`), never in place.
 | `umairmukati/urdu-fastconformer` | `urdu-fast-fc110-long` |
 | `rights-clear/` of each, in the same order | `ours-turbo-rights-clear`, `urdu-fast-clean-gigaam`, `urdu-fast-clean-fc110-long` |
 
-`ours-turbo-v1`, `ours-turbo-clean` and `ours-turbo-clean-en` are intermediate models
-([ACCURATE_MODEL_DESIGN.md](ACCURATE_MODEL_DESIGN.md)); rows named after a `.gguf` file are exported
-files scored in Handy's engine.
+The other rows are public models and OpenAI's service, run the same way.
 
 ## Notes on the compared systems
 
