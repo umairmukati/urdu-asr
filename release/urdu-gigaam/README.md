@@ -16,6 +16,7 @@ datasets:
 - ai4bharat/Kathbath
 - google/fleurs
 base_model: ai-sage/GigaAM-Multilingual
+base_model_relation: finetune
 thumbnail: https://huggingface.co/umairmukati/urdu-gigaam/resolve/main/logo.png
 ---
 

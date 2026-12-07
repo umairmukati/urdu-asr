@@ -25,3 +25,4 @@ build/
 *.opus
 .DS_Store
 .ipynb_checkpoints/
+release/*/fp16/

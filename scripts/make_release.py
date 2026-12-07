@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -48,7 +49,8 @@ MODELS = {
         clear_files=[("export/{stem}.gguf", "rights-clear/urdu-whisper-turbo-rights-clear-Q8_0.gguf")],
         weights=[(f"runs/turbo-ur-v2/best/{f}", f) for f in HF_FILES]
                 + [(f"runs/turbo-ur-clean-en/blend50/{f}", f"rights-clear/{f}") for f in HF_FILES],
-        weights_note=("Transformers weights (safetensors), for running in Python or training further: the files at "
+        fp16=True,   # publish model.safetensors in float16 (half the download); runs/ keeps float32
+        weights_note=("Transformers weights (safetensors, float16), for running in Python or training further: the files at "
                       "the top level, and the rights-clear variant in `rights-clear/`.\n\n"
                       "```python\nfrom transformers import pipeline\n"
                       "asr = pipeline(\"automatic-speech-recognition\", model=\"umairmukati/urdu-whisper-turbo\")\n"
@@ -172,7 +174,7 @@ def card(repo: str, m: dict, results: dict, files: dict, account: str, github: s
           "pipeline_tag: automatic-speech-recognition", "tags:", "- urdu", "- speech-recognition", "- gguf", "- handy",
           "- whisper.cpp" if repo == "urdu-whisper-turbo" else "- ctc" if repo == "urdu-gigaam" else "- parakeet",
           "datasets:", "- ai4bharat/IndicVoices", "- ASLP-lab/UrduSpeech", "- ai4bharat/Kathbath", "- google/fleurs",
-          f"base_model: {m['base_id']}", f"thumbnail: https://huggingface.co/{account}/{repo}/resolve/main/logo.png",
+          f"base_model: {m['base_id']}", "base_model_relation: finetune", f"thumbnail: https://huggingface.co/{account}/{repo}/resolve/main/logo.png",
           "---", "",
           '<p align="center"><img src="logo.png" alt="" width="140"></p>', "",
           f"# {m['title']}", "", m["what"], "",
@@ -275,6 +277,25 @@ def card(repo: str, m: dict, results: dict, files: dict, account: str, github: s
     return "\n".join(md)
 
 
+def half_precision(repo: str, src: str, dst: str, out: str) -> tuple[str, str]:
+    """Upload a float16 copy of model.safetensors (and a config.json that says so) instead of
+    the float32 training checkpoint; the other files are copied next to them unchanged. The copies
+    are made under <out>/<repo>/fp16/ when missing or older than the source."""
+    from urdu_asr.fp16 import convert_config, convert_safetensors, is_stale
+    half = f"{out}/{repo}/fp16/{dst}"   # a complete model folder: loads with from_pretrained for checks
+    s, h = ROOT / src, ROOT / half
+    if s.exists() and is_stale(s, h):
+        if s.name == "config.json":
+            convert_config(s, h)
+        elif s.name != "model.safetensors":
+            h.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(s, h)
+        else:
+            r = convert_safetensors(s, h)
+            print(f"    float16: {dst}  {r['mb_before']:.0f} MB -> {r['mb_after']:.0f} MB ({r['cast']} tensors cast)")
+    return half, dst
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--account", default="umairmukati", help="Hugging Face user or organisation")
@@ -291,8 +312,9 @@ def main() -> None:
         (folder / "README.md").write_text(card(repo, m, results, files, args.account, args.github), encoding="utf-8")
         clear = next((c for c in m["clear"] if c in results), None)
         stem = (files.get(clear) or clear + "-Q8_0") if clear else None
+        weights = [half_precision(repo, src, dst, args.out) for src, dst in m["weights"]] if m.get("fp16") else m["weights"]
         plan[repo] = [*m["main"], *[(src.format(stem=stem), dst) for src, dst in (m["clear_files"] if clear else [])],
-                      *m["weights"], ("assets/logo.png", "logo.png")]
+                      *weights, ("assets/logo.png", "logo.png")]
         print(f"{args.out}/{repo}/README.md  <- {m['system']}" + (f", rights-clear: {clear}" if clear else ""))
         if args.files:
             for src, dst in plan[repo]:

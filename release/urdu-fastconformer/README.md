@@ -16,6 +16,7 @@ datasets:
 - ai4bharat/Kathbath
 - google/fleurs
 base_model: nvidia/parakeet-tdt_ctc-110m
+base_model_relation: finetune
 thumbnail: https://huggingface.co/umairmukati/urdu-fastconformer/resolve/main/logo.png
 ---
 
