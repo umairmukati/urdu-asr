@@ -28,6 +28,7 @@ git clone https://github.com/handy-computer/transcribe.cpp && git -C transcribe.
 P="-ffile-prefix-map=$PWD/transcribe.cpp=transcribe.cpp -fmacro-prefix-map=$PWD/transcribe.cpp=transcribe.cpp"
 emcmake cmake -S transcribe.cpp -B build -DCMAKE_BUILD_TYPE=Release -DTRANSCRIBE_BUILD_TESTS=OFF \
     -DTRANSCRIBE_BUILD_EXAMPLES=OFF -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF \
+    -DEMSCRIPTEN_SYSTEM_PROCESSOR=wasm32 \
     -DCMAKE_C_FLAGS="-msimd128 $P" -DCMAKE_CXX_FLAGS="-msimd128 $P"
 cmake --build build -j 8
 em++ -O3 -msimd128 $P wrapper.cpp build/src/libtranscribe.a build/ggml/src/libggml.a \
@@ -37,6 +38,12 @@ em++ -O3 -msimd128 $P wrapper.cpp build/src/libtranscribe.a build/ggml/src/libgg
     -sEXPORTED_RUNTIME_METHODS=FS,ccall,cwrap,HEAPF32,UTF8ToString,stringToUTF8 -sFORCE_FILESYSTEM=1 \
     -sSTACK_SIZE=8MB
 ```
+
+`-DEMSCRIPTEN_SYSTEM_PROCESSOR=wasm32` is required: Emscripten reports the processor as `x86`, and
+ggml then leaves out its WebAssembly SIMD kernels (`ggml-cpu/arch/wasm/quants.c`) and falls back to
+generic C, which made transcription about 2.5 to 3 times slower in Chrome. The configure step must
+print `Wasm detected`, not `Unknown CPU architecture`. `$PWD` must be a real path with no symlinks
+or `..`, or the prefix maps do not match and the build path ends up inside the binary.
 
 ## Try a change locally
 
